@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Merry Christmas, Danna | Kim Woo hyeon</title>
+
+  <!-- 배포 후 실제 URL 및 절대 경로 썸네일로 교체 -->
+  <meta name="description" content="A Christmas 2026 letter from Gwangju to Mérida for Danna." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Merry Christmas, Danna" />
+  <meta property="og:description" content="A Christmas letter from Kim Woo hyeon · Korea ✈ Mérida" />
+  <meta property="og:image" content="https://example.com/og-danna-xmas.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --burgundy-deep: #380910;
+      --burgundy-mid: #5b111c;
+      --cream: #fbf4e6;
+      --cream-soft: #f3e6cf;
+      --gold: #e5c17b;
+      --gold-bright: #f6dfab;
+      --ink: #4a1118;
+      --ink-muted: #7c444c;
+      --max-w: 440px;
+      --radius-card: 22px;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(229, 193, 123, 0.16), transparent 45%),
+        linear-gradient(180deg, var(--burgundy-mid) 0%, var(--burgundy-deep) 58%, #240509 100%);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(251, 244, 230, 0.72);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift, 18px), 108dvh, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow-layer { display: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max-w);
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding:
+        calc(12px + env(safe-area-inset-top))
+        16px
+        calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: calc(8px + env(safe-area-inset-top));
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(34, 6, 10, 0.78);
+      border: 1px solid rgba(229, 193, 123, 0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(229, 193, 123, 0.45);
+      background: rgba(251, 244, 230, 0.1);
+      color: var(--gold-bright);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 193, 123, 0.45);
+      overflow: hidden;
+    }
+
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--cream-soft);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 9px;
+      cursor: pointer;
+    }
+
+    .lang-toggle button.active {
+      background: var(--gold);
+      color: var(--burgundy-deep);
+    }
+
+    /* Envelope Intro */
+    .envelope-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100dvh - 88px);
+      text-align: center;
+      gap: 18px;
+      padding: 20px 8px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 36px;
+      line-height: 1.12;
+      color: var(--gold-bright);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 16 / 10.5;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      background: linear-gradient(160deg, #fffaf0 0%, var(--cream-soft) 100%);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 58%;
+      background: linear-gradient(180deg, #f3e4c8, #e6cfa4);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-bottom: 1px solid rgba(180, 138, 65, 0.45);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c63646, #781320 75%);
+      border: 2px solid rgba(246, 223, 171, 0.75);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      color: var(--gold-bright);
+      font-size: 26px;
+      display: grid;
+      place-items: center;
+    }
+
+    .cta-gold {
+      width: 100%;
+      max-width: 340px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--burgundy-deep);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+
+    /* Letter Content */
+    .letter-stack {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .letter-stack.open {
+      display: flex;
+      animation: fadeUp 0.45s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius-card);
+      border: 1.5px solid rgba(229, 193, 123, 0.85);
+      box-shadow: var(--shadow-card);
+      padding: 22px 18px;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: 25px;
+      color: var(--burgundy-mid);
+    }
+
+    .letter-body p {
+      margin: 0 0 12px;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .route-box {
+      margin: 14px 0;
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: #4e0f18;
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      text-align: center;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 8px;
+    }
+
+    .count-cell {
+      background: rgba(251, 244, 230, 0.12);
+      border: 1px solid rgba(229, 193, 123, 0.45);
+      border-radius: 12px;
+      padding: 8px 4px;
+    }
+
+    .count-num {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .count-label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--cream-soft);
+    }
+
+    .dplus-chip {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(229, 193, 123, 0.18);
+      color: var(--gold-bright);
+    }
+
+    /* 2x2 Memory Cards */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .memory-tile {
+      min-height: 112px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(180, 138, 65, 0.65);
+      background: linear-gradient(160deg, #5a111b, #380910);
+      color: var(--gold-bright);
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .memory-tile.revealed {
+      background: #fffdf8;
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    .memory-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .memory-detail {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .memory-tile:not(.revealed) .memory-detail {
+      display: none;
+    }
+
+    /* Ending */
+    .ending-card {
+      text-align: center;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .secondary-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ghost-btn {
+      border: 1px solid rgba(74, 17, 24, 0.25);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 20px;
+      border: 2px solid var(--gold);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .route-line {
+      margin: 14px 0;
+      font-weight: 700;
+      color: var(--burgundy-mid);
+    }
+
+    /* Toast & Floating Hearts */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      z-index: 50;
+      background: #240509;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .heart-float {
+      position: fixed;
+      z-index: 45;
+      pointer-events: none;
+      font-size: 22px;
+      animation: floatHeart 1.15s ease-out forwards;
+    }
+
+    @keyframes floatHeart {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -110px) scale(1.35); }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <button class="pill-btn" id="ddayPill" type="button">Mérida D-...</button>
+      <div class="top-actions">
+        <button class="pill-btn" id="musicBtn" type="button">♫ Music</button>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="active">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Envelope Screen -->
+    <section class="envelope-screen" id="envelopeScreen">
+      <div class="eyebrow" id="introEyebrow">Christmas 2026 · Gwangju → Mérida</div>
+      <h1 class="hero-title" id="introTitle">Merry Christmas,<br />Danna!</h1>
+
+      <button class="envelope-btn" id="openEnvelopeBtn" type="button" aria-label="Open letter">
+        <span class="envelope-flap"></span>
+        <span class="wax-seal">♥</span>
+      </button>
+
+      <button class="cta-gold" id="openCta" type="button">Tap the seal to open</button>
+      <div class="eyebrow" id="introSub">A Christmas letter from Kim Woo hyeon with love</div>
+    </section>
+
+    <!-- 2. Letter + Memories + Ending -->
+    <main class="letter-stack" id="letterStack">
+      <article class="card letter-body">
+        <div class="card-meta" id="letterMeta">Christmas 2026 · Korea ✈ Mérida</div>
+        <h2 id="letterGreeting">Dear Danna,</h2>
+        <p id="letterP1">
+          Even though miles sit between Gwangju and Mérida this Christmas, you are the warmest part of every single day for me.
+        </p>
+        <p id="letterP2">
+          Thank you for your patience, your voice notes, and the way you make distance feel smaller. I cannot wait to finally see you in person on May 1, 2027.
+        </p>
+
+        <div class="route-box">
+          <div id="countdownCaption">Counting down until we meet in Mérida 🇲🇽</div>
+          <div class="countdown-grid">
+            <div class="count-cell"><span class="count-num" id="cdDays">000</span><span class="count-label" id="lblDays">DAYS</span></div>
+            <div class="count-cell"><span class="count-num" id="cdHours">00</span><span class="count-label" id="lblHours">HOURS</span></div>
+            <div class="count-cell"><span class="count-num" id="cdMins">00</span><span class="count-label" id="lblMins">MIN</span></div>
+            <div class="count-cell"><span class="count-num" id="cdSecs">00</span><span class="count-label" id="lblSecs">SEC</span></div>
+          </div>
+          <div class="dplus-chip" id="dplusText">Together · D+...</div>
+        </div>
+
+        <p id="letterSign">With all my love,<br /><strong>Kim Woo hyeon</strong></p>
+
+        <div class="secondary-actions">
+          <button class="ghost-btn" id="kissInlineBtn" type="button">💌 Tap to send a kiss</button>
+          <button class="ghost-btn" id="foldBtn" type="button">Fold Envelope</button>
+        </div>
+      </article>
+
+      <section class="card">
+        <div class="card-meta" id="memoryMeta">Tap each card to reveal</div>
+        <h2 id="memoryTitle">Little things I love about you</h2>
+        <div class="memory-grid" id="memoryGrid"></div>
+      </section>
+
+      <section class="card ending-card">
+        <div class="eyebrow" style="color: var(--burgundy-mid);" id="endingEyebrow">Merry Christmas &amp; Happy New Year</div>
+        <h2 id="endingTitle">Until I hold you in Mérida</h2>
+        <button class="cta-gold" id="sendKissBtn" type="button">💋 Send a Kiss back to Woohyun</button>
+        <div class="footer-note" id="kissCounterNote">Kisses sent: 0</div>
+        <div class="footer-note" id="footerRoute">Korea ✈ Mérida · December 2026</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- D-Day Detail Modal -->
+  <div class="modal-backdrop" id="ddayModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="card-meta" id="modalMeta">Reunion &amp; Anniversary</div>
+      <h2 id="modalTitle">Korea ✈ Mérida</h2>
+      <div class="route-line" id="modalSummary">D-... · D+...</div>
+      <p id="modalCopy" style="font-size:14px; line-height:1.55;">
+        May 1, 2027 (Mérida time) is waiting for us.
+      </p>
+      <button class="cta-gold" id="closeModalBtn" type="button">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONFIG = {
+      // Mérida (CST, UTC-6) 기준 2027-05-01 00:00:00
+      reunionTargetIso: "2027-03-20T16:28:00-06:00",
+      // 둘이 맺어진 날 (YYYY-MM-DD, 비워두면 D+ 숨김)
+      anniversaryDate: "2026-04-03",
+      // 선택: Formspree 또는 Web3Forms 엔드포인트 (비워두면 로컬 반응만 실행)
+      notifyEndpoint: "https://formspree.io/f/xvkrwvaa",
+      // 선택: 직접 호스팅한 MP3/OGG URL (비워두면 내장 부드러운 차임 톤 토글)
+      audioUrl: "./christmas_music.mp3",
+      // 연타 알림 방지 쿨다운 (밀리초, 기본 5분)
+      notifyCooldownMs: 5 * 60 * 1000
+    };
+
+    const COPY = {
+      en: {
+        introEyebrow: "Christmas 2026 · Gwangju → Mérida",
+        introTitle: "Merry Christmas,<br />Danna!",
+        openCta: "Tap the seal to open",
+        introSub: "A Christmas letter from Kim Woo hyeon with love",
+        letterMeta: "Christmas 2026 · Korea ✈ Mérida",
+        letterGreeting: "Dear Danna,",
+        letterP1: "Even though miles sit between Gwangju and Mérida this Christmas, you are the warmest part of every single day for me.",
+        letterP2: "Thank you for your patience, your voice notes, and the way you make distance feel smaller. I cannot wait to finally see you in person on May 1, 2027.",
+        countdownCaption: "Counting down until we meet in Mérida 🇲🇽",
+        lblDays: "DAYS", lblHours: "HOURS", lblMins: "MIN", lblSecs: "SEC",
+        letterSign: "With all my love,<br /><strong>Kim Woo hyeon</strong>",
+        kissInline: "💌 Tap to send a kiss",
+        foldBtn: "Fold Envelope",
+        memoryMeta: "Tap each card to reveal",
+        memoryTitle: "Little things I love about you",
+        endingEyebrow: "Merry Christmas & Happy New Year",
+        endingTitle: "Until I hold you in Mérida",
+        sendKiss: "💋 Send a Kiss back to Woohyun",
+        kissCounter: (n) => `Kisses sent: ${n}`,
+        footerRoute: "Korea ✈ Mérida · December 2026",
+        toastKiss: "Kiss sent to Kim Woo hyeon 💋",
+        toastCooldown: "Already notified Woohyun recently — hearts still flying 🤍",
+        musicOn: "♫ Playing",
+        musicOff: "♫ Music",
+        tiles: [
+          { title: "Your smile", detail: "The brightest thing across any time zone." },
+          { title: "청혼 (Proposal)", detail: "A song that quietly carries my heart for you." },
+          { title: "My Girl", detail: "Easy, warm, and always playing when I miss you." },
+          { title: "Sweet scent", detail: "Soft vanilla notes and memories waiting for May." }
+        ]
+      },
+      es: {
+        introEyebrow: "Navidad 2026 · Gwangju → Mérida",
+        introTitle: "¡Feliz Navidad,<br />Danna!",
+        openCta: "Toca el sello para abrir",
+        introSub: "Una carta de Navidad de Kim Woo hyeon con cariño",
+        letterMeta: "Navidad 2026 · Corea ✈ Mérida",
+        letterGreeting: "Querida Danna,",
+        letterP1: "Aunque esta Navidad nos separen kilómetros entre Gwangju y Mérida, eres lo más cálido de cada uno de mis días.",
+        letterP2: "Gracias por tu paciencia, tus notas de voz y por hacer que la distancia pese menos. No veo la hora de abrazarte el 1 de mayo de 2027.",
+        countdownCaption: "Cuenta regresiva para vernos en Mérida 🇲🇽",
+        lblDays: "DÍAS", lblHours: "HORAS", lblMins: "MIN", lblSecs: "SEG",
+        letterSign: "Con todo mi cariño,<br /><strong>Kim Woo hyeon</strong>",
+        kissInline: "💌 Toca para enviar un beso",
+        foldBtn: "Cerrar sobre",
+        memoryMeta: "Toca cada tarjeta para descubrir",
+        memoryTitle: "Pequeñas cosas que amo de ti",
+        endingEyebrow: "Feliz Navidad y Próspero Año Nuevo",
+        endingTitle: "Hasta abrazarte en Mérida",
+        sendKiss: "💋 Enviar un beso de vuelta a Woohyun",
+        kissCounter: (n) => `Besos enviados: ${n}`,
+        footerRoute: "Corea ✈ Mérida · Diciembre 2026",
+        toastKiss: "Beso enviado a Kim Woo hyeon 💋",
+        toastCooldown: "Ya avisamos a Woohyun hace poco — ¡los corazones siguen! 🤍",
+        musicOn: "♫ Sonando",
+        musicOff: "♫ Música",
+        tiles: [
+          { title: "Tu sonrisa", detail: "Lo más luminoso en cualquier zona horaria." },
+          { title: "청혼 (Propuesta)", detail: "Una canción que guarda en silencio lo que siento por ti." },
+          { title: "My Girl", detail: "Suave y cálida cada vez que te extraño." },
+          { title: "Aroma dulce", detail: "Notas dulces y recuerdos esperando mayo." }
+        ]
+      }
+    };
+
+    let currentLang = "en";
+    const revealed = new Set([0]);
+    let kissCount = Number(localStorage.getItem("danna_kiss_count") || "0");
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function spawnHearts(x, y, count = 6) {
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("div");
+        h.className = "heart-float";
+        h.textContent = i % 2 === 0 ? "💋" : "❤️";
+        h.style.left = `${x + (Math.random() * 70 - 35)}px`;
+        h.style.top = `${y + (Math.random() * 20 - 10)}px`;
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1200);
+      }
+    }
+
+    function renderMemories() {
+      const t = COPY[currentLang];
+      const grid = $("memoryGrid");
+      grid.innerHTML = "";
+      t.tiles.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `memory-tile ${revealed.has(idx) ? "revealed" : ""}`;
+        btn.innerHTML = `
+          <span class="memory-title">${revealed.has(idx) ? item.title : "? · Tap"}</span>
+          <span class="memory-detail">${item.detail}</span>
+        `;
+        btn.addEventListener("click", () => {
+          revealed.add(idx);
+          renderMemories();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".lang-toggle button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      const t = COPY[lang];
+      $("introEyebrow").textContent = t.introEyebrow;
+      $("introTitle").innerHTML = t.introTitle;
+      $("openCta").textContent = t.openCta;
+      $("introSub").textContent = t.introSub;
+      $("letterMeta").textContent = t.letterMeta;
+      $("letterGreeting").textContent = t.letterGreeting;
+      $("letterP1").textContent = t.letterP1;
+      $("letterP2").textContent = t.letterP2;
+      $("countdownCaption").textContent = t.countdownCaption;
+      $("lblDays").textContent = t.lblDays;
+      $("lblHours").textContent = t.lblHours;
+      $("lblMins").textContent = t.lblMins;
+      $("lblSecs").textContent = t.lblSecs;
+      $("letterSign").innerHTML = t.letterSign;
+      $("kissInlineBtn").textContent = t.kissInline;
+      $("foldBtn").textContent = t.foldBtn;
+      $("memoryMeta").textContent = t.memoryMeta;
+      $("memoryTitle").textContent = t.memoryTitle;
+      $("endingEyebrow").textContent = t.endingEyebrow;
+      $("endingTitle").textContent = t.endingTitle;
+      $("sendKissBtn").textContent = t.sendKiss;
+      $("kissCounterNote").textContent = t.kissCounter(kissCount);
+      $("footerRoute").textContent = t.footerRoute;
+      $("musicBtn").textContent = audioState.playing ? t.musicOn : t.musicOff;
+      renderMemories();
+      updateCountdowns();
+    }
+
+    function updateCountdowns() {
+      const target = new Date(CONFIG.reunionTargetIso).getTime();
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      $("cdDays").textContent = String(days).padStart(3, "0");
+      $("cdHours").textContent = String(hours).padStart(2, "0");
+      $("cdMins").textContent = String(mins).padStart(2, "0");
+      $("cdSecs").textContent = String(secs).padStart(2, "0");
+      $("ddayPill").textContent = `Mérida D-${days}`;
+
+      let dplusLabel = "";
+      if (CONFIG.anniversaryDate) {
+        const start = new Date(`${CONFIG.anniversaryDate}T00:00:00-06:00`).getTime();
+        const dplus = Math.max(0, Math.floor((Date.now() - start) / 86400000)) + 1;
+        dplusLabel = currentLang === "es" ? `Juntos · D+${dplus}` : `Together · D+${dplus}`;
+      } else {
+        dplusLabel = currentLang === "es" ? "Aniversario por configurar" : "D+ date optional in CONFIG";
+      }
+      $("dplusText").textContent = dplusLabel;
+      $("modalSummary").textContent = `Mérida D-${days} · ${dplusLabel}`;
+    }
+
+    async function handleSendKiss(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      spawnHearts(rect.left + rect.width / 2, rect.top, 7);
+
+      kissCount += 1;
+      localStorage.setItem("danna_kiss_count", String(kissCount));
+      $("kissCounterNote").textContent = COPY[currentLang].kissCounter(kissCount);
+
+      const lastSent = Number(localStorage.getItem("danna_last_notify") || "0");
+      const canNotify = Date.now() - lastSent > CONFIG.notifyCooldownMs;
+
+      if (CONFIG.notifyEndpoint && canNotify) {
+        localStorage.setItem("danna_last_notify", String(Date.now()));
+        try {
+          await fetch(CONFIG.notifyEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              from: "Danna",
+              message: `Danna sent you a Christmas kiss! (Total: ${kissCount})`,
+              sentAt: new Date().toISOString()
+            })
+          });
+          showToast(COPY[currentLang].toastKiss);
+        } catch {
+          showToast(COPY[currentLang].toastKiss);
+        }
+      } else if (CONFIG.notifyEndpoint && !canNotify) {
+        showToast(COPY[currentLang].toastCooldown);
+      } else {
+        showToast(COPY[currentLang].toastKiss);
+      }
+    }
+
+    // Minimal manual audio toggle (no autoplay)
+    const audioState = { playing: false, ctx: null, timer: null, el: null };
+    function toggleMusic() {
+      const t = COPY[currentLang];
+      if (CONFIG.audioUrl) {
+        if (!audioState.el) {
+          audioState.el = new Audio(CONFIG.audioUrl);
+          audioState.el.loop = true;
+        }
+        if (audioState.playing) {
+          audioState.el.pause();
+          audioState.playing = false;
+        } else {
+          audioState.el.play().catch(() => {});
+          audioState.playing = true;
+        }
+      } else {
+        if (!audioState.playing) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          audioState.ctx = audioState.ctx || new AudioCtx();
+          const notes = [523.25, 659.25, 783.99, 659.25];
+          let i = 0;
+          const playTone = () => {
+            const osc = audioState.ctx.createOscillator();
+            const gain = audioState.ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = notes[i % notes.length];
+            gain.gain.setValueAtTime(0.001, audioState.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.035, audioState.ctx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioState.ctx.currentTime + 1.1);
+            osc.connect(gain);
+            gain.connect(audioState.ctx.destination);
+            osc.start();
+            osc.stop(audioState.ctx.currentTime + 1.15);
+            i += 1;
+          };
+          playTone();
+          audioState.timer = setInterval(playTone, 1400);
+          audioState.playing = true;
+        } else {
+          clearInterval(audioState.timer);
+          audioState.playing = false;
+        }
+      }
+      $("musicBtn").textContent = audioState.playing ? t.musicOn : t.musicOff;
+    }
+
+    function openLetter() {
+      $("envelopeScreen").style.display = "none";
+      $("letterStack").classList.add("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function foldLetter() {
+      $("letterStack").classList.remove("open");
+      $("envelopeScreen").style.display = "flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function initSnow() {
+      const layer = $("snowLayer");
+      for (let i = 0; i < 24; i++) {
+        const f = document.createElement("span");
+        f.className = "flake";
+        const size = 2 + Math.random() * 3.5;
+        f.style.width = `${size}px`;
+        f.style.height = `${size}px`;
+        f.style.left = `${Math.random() * 100}%`;
+        f.style.setProperty("--drift", `${(Math.random() * 60 - 30).toFixed(0)}px`);
+        f.style.animationDuration = `${8 + Math.random() * 9}s`;
+        f.style.animationDelay = `${-Math.random() * 12}s`;
+        layer.appendChild(f);
+      }
+    }
+
+    $("openEnvelopeBtn").addEventListener("click", openLetter);
+    $("openCta").addEventListener("click", openLetter);
+    $("foldBtn").addEventListener("click", foldLetter);
+    $("sendKissBtn").addEventListener("click", handleSendKiss);
+    $("kissInlineBtn").addEventListener("click", handleSendKiss);
+    $("musicBtn").addEventListener("click", toggleMusic);
+    $("ddayPill").addEventListener("click", () => $("ddayModal").classList.add("open"));
+    $("closeModalBtn").addEventListener("click", () => $("ddayModal").classList.remove("open"));
+    $("ddayModal").addEventListener("click", (e) => {
+      if (e.target === $("ddayModal")) $("ddayModal").classList.remove("open");
+    });
+
+    document.querySelectorAll(".lang-toggle button").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    initSnow();
+    applyLang("en");
+    setInterval(updateCountdowns, 1000);
+  </script>
+</body>
+</html>
