@@ -6,12 +6,12 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Merry Christmas, Danna | Kim Woo hyeon</title>
 
-  <!-- 배포 후 실제 URL 및 절대 경로 썸네일로 교체 -->
+  <!-- 저장소 루트에 og.jpg 업로드 후 그대로 사용 가능 -->
   <meta name="description" content="A Christmas 2026 letter from Gwangju to Mérida for Danna." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Merry Christmas, Danna" />
   <meta property="og:description" content="A Christmas letter from Kim Woo hyeon · Korea ✈ Mérida" />
-  <meta property="og:image" content="https://example.com/og-danna-xmas.jpg" />
+  <meta property="og:image" content="https://kimmkade.github.io/xmas_card_2026/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <style>
@@ -105,11 +105,17 @@
       background: rgba(251, 244, 230, 0.1);
       color: var(--gold-bright);
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 7px 13px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .pill-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+      pointer-events: none;
     }
 
     .top-actions {
@@ -224,17 +230,27 @@
     .letter-stack {
       display: none;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       margin-top: 14px;
+      min-height: calc(100dvh - 108px);
     }
 
     .letter-stack.open {
       display: flex;
-      animation: fadeUp 0.45s ease;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .page-panel {
+      display: none;
+      animation: fadeUp 0.32s ease;
+    }
+
+    .page-panel.active {
+      display: block;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -325,7 +341,7 @@
     }
 
     .memory-tile {
-      min-height: 112px;
+      min-height: 118px;
       border-radius: 16px;
       border: 1.5px solid rgba(180, 138, 65, 0.65);
       background: linear-gradient(160deg, #5a111b, #380910);
@@ -390,6 +406,42 @@
       cursor: pointer;
     }
 
+    /* Bottom Page Navigation */
+    .page-nav {
+      position: sticky;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      z-index: 25;
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(34, 6, 10, 0.88);
+      border: 1px solid rgba(229, 193, 123, 0.45);
+      backdrop-filter: blur(10px);
+    }
+
+    .page-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(251, 244, 230, 0.3);
+    }
+
+    .page-dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -425,7 +477,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(22px + env(safe-area-inset-bottom));
+      bottom: calc(74px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(20px);
       z-index: 50;
       background: #240509;
@@ -487,50 +539,66 @@
       <div class="eyebrow" id="introSub">A Christmas letter from Kim Woo hyeon with love</div>
     </section>
 
-    <!-- 2. Letter + Memories + Ending -->
+    <!-- 2. Paged Letter Content -->
     <main class="letter-stack" id="letterStack">
-      <article class="card letter-body">
-        <div class="card-meta" id="letterMeta">Christmas 2026 · Korea ✈ Mérida</div>
-        <h2 id="letterGreeting">Dear Danna,</h2>
-        <p id="letterP1">
-          Even though miles sit between Gwangju and Mérida this Christmas, you are the warmest part of every single day for me.
-        </p>
-        <p id="letterP2">
-          Thank you for your patience, your voice notes, and the way you make distance feel smaller. I cannot wait to finally see you in person on May 1, 2027.
-        </p>
+      <!-- Page 1: Letter -->
+      <section class="page-panel active" data-page="0">
+        <article class="card letter-body">
+          <div class="card-meta" id="letterMeta">Christmas 2026 · Korea ✈ Mérida</div>
+          <h2 id="letterGreeting">Dear Danna,</h2>
+          <p id="letterP1">
+            Even though miles sit between Gwangju and Mérida this Christmas, you are the first thought in my morning and the calmest part of my night.
+          </p>
+          <p id="letterP2">
+            Every voice note, every laugh, and every day we wait brings us closer to March 20, 2027—when I finally get to hold you in person.
+          </p>
 
-        <div class="route-box">
-          <div id="countdownCaption">Counting down until we meet in Mérida 🇲🇽</div>
-          <div class="countdown-grid">
-            <div class="count-cell"><span class="count-num" id="cdDays">000</span><span class="count-label" id="lblDays">DAYS</span></div>
-            <div class="count-cell"><span class="count-num" id="cdHours">00</span><span class="count-label" id="lblHours">HOURS</span></div>
-            <div class="count-cell"><span class="count-num" id="cdMins">00</span><span class="count-label" id="lblMins">MIN</span></div>
-            <div class="count-cell"><span class="count-num" id="cdSecs">00</span><span class="count-label" id="lblSecs">SEC</span></div>
+          <div class="route-box">
+            <div id="countdownCaption">Counting down until we meet in Mérida 🇲🇽</div>
+            <div class="countdown-grid">
+              <div class="count-cell"><span class="count-num" id="cdDays">000</span><span class="count-label" id="lblDays">DAYS</span></div>
+              <div class="count-cell"><span class="count-num" id="cdHours">00</span><span class="count-label" id="lblHours">HOURS</span></div>
+              <div class="count-cell"><span class="count-num" id="cdMins">00</span><span class="count-label" id="lblMins">MIN</span></div>
+              <div class="count-cell"><span class="count-num" id="cdSecs">00</span><span class="count-label" id="lblSecs">SEC</span></div>
+            </div>
+            <div class="dplus-chip" id="dplusText">Together · D+...</div>
           </div>
-          <div class="dplus-chip" id="dplusText">Together · D+...</div>
-        </div>
 
-        <p id="letterSign">With all my love,<br /><strong>Kim Woo hyeon</strong></p>
+          <p id="letterSign">With all my love,<br /><strong>Kim Woo hyeon</strong></p>
 
-        <div class="secondary-actions">
-          <button class="ghost-btn" id="kissInlineBtn" type="button">💌 Tap to send a kiss</button>
-          <button class="ghost-btn" id="foldBtn" type="button">Fold Envelope</button>
-        </div>
-      </article>
-
-      <section class="card">
-        <div class="card-meta" id="memoryMeta">Tap each card to reveal</div>
-        <h2 id="memoryTitle">Little things I love about you</h2>
-        <div class="memory-grid" id="memoryGrid"></div>
+          <div class="secondary-actions">
+            <button class="ghost-btn" id="kissInlineBtn" type="button">💌 Tap to send a kiss</button>
+            <button class="ghost-btn" id="foldBtn" type="button">Fold Envelope</button>
+          </div>
+        </article>
       </section>
 
-      <section class="card ending-card">
-        <div class="eyebrow" style="color: var(--burgundy-mid);" id="endingEyebrow">Merry Christmas &amp; Happy New Year</div>
-        <h2 id="endingTitle">Until I hold you in Mérida</h2>
-        <button class="cta-gold" id="sendKissBtn" type="button">💋 Send a Kiss back to Woohyun</button>
-        <div class="footer-note" id="kissCounterNote">Kisses sent: 0</div>
-        <div class="footer-note" id="footerRoute">Korea ✈ Mérida · December 2026</div>
+      <!-- Page 2: 2x2 Memory Cards -->
+      <section class="page-panel" data-page="1">
+        <section class="card">
+          <div class="card-meta" id="memoryMeta">Tap each card to reveal</div>
+          <h2 id="memoryTitle">Little things I love about you</h2>
+          <div class="memory-grid" id="memoryGrid"></div>
+        </section>
       </section>
+
+      <!-- Page 3: Ending -->
+      <section class="page-panel" data-page="2">
+        <section class="card ending-card">
+          <div class="eyebrow" style="color: var(--burgundy-mid);" id="endingEyebrow">Merry Christmas &amp; Happy New Year</div>
+          <h2 id="endingTitle">Until I hold you in Mérida</h2>
+          <button class="cta-gold" id="sendKissBtn" type="button">💋 Send a Kiss back to Woohyun</button>
+          <div class="footer-note" id="kissCounterNote">Kisses sent: 0</div>
+          <div class="footer-note" id="footerRoute">Korea ✈ Mérida · December 2026</div>
+        </section>
+      </section>
+
+      <!-- Bottom Prev / Next Bar -->
+      <nav class="page-nav" id="pageNav" aria-label="Letter pages">
+        <button class="pill-btn" id="prevPageBtn" type="button">← Prev</button>
+        <div class="page-dots" id="pageDots" aria-hidden="true"></div>
+        <button class="pill-btn" id="nextPageBtn" type="button">Next →</button>
+      </nav>
     </main>
   </div>
 
@@ -541,7 +609,7 @@
       <h2 id="modalTitle">Korea ✈ Mérida</h2>
       <div class="route-line" id="modalSummary">D-... · D+...</div>
       <p id="modalCopy" style="font-size:14px; line-height:1.55;">
-        May 1, 2027 (Mérida time) is waiting for us.
+        March 20, 2027 (Mérida time) is waiting for us.
       </p>
       <button class="cta-gold" id="closeModalBtn" type="button">Close</button>
     </div>
@@ -551,7 +619,7 @@
 
   <script>
     const CONFIG = {
-      // Mérida (CST, UTC-6) 기준 2027-05-01 00:00:00
+      // Mérida (CST, UTC-6) 기준 2027-03-20 16:28:00
       reunionTargetIso: "2027-03-20T16:28:00-06:00",
       // 둘이 맺어진 날 (YYYY-MM-DD, 비워두면 D+ 숨김)
       anniversaryDate: "2026-04-03",
@@ -571,13 +639,15 @@
         introSub: "A Christmas letter from Kim Woo hyeon with love",
         letterMeta: "Christmas 2026 · Korea ✈ Mérida",
         letterGreeting: "Dear Danna,",
-        letterP1: "Even though miles sit between Gwangju and Mérida this Christmas, you are the warmest part of every single day for me.",
-        letterP2: "Thank you for your patience, your voice notes, and the way you make distance feel smaller. I cannot wait to finally see you in person on May 1, 2027.",
+        letterP1: "Even though miles sit between Gwangju and Mérida this Christmas, you are the first thought in my morning and the calmest part of my night.",
+        letterP2: "Every voice note, every laugh, and every day we wait brings us closer to March 20, 2027—when I finally get to hold you in person.",
         countdownCaption: "Counting down until we meet in Mérida 🇲🇽",
         lblDays: "DAYS", lblHours: "HOURS", lblMins: "MIN", lblSecs: "SEC",
         letterSign: "With all my love,<br /><strong>Kim Woo hyeon</strong>",
         kissInline: "💌 Tap to send a kiss",
         foldBtn: "Fold Envelope",
+        prevPage: "← Prev",
+        nextPage: "Next →",
         memoryMeta: "Tap each card to reveal",
         memoryTitle: "Little things I love about you",
         endingEyebrow: "Merry Christmas & Happy New Year",
@@ -585,15 +655,17 @@
         sendKiss: "💋 Send a Kiss back to Woohyun",
         kissCounter: (n) => `Kisses sent: ${n}`,
         footerRoute: "Korea ✈ Mérida · December 2026",
+        modalCopy: "March 20, 2027 (Mérida time) is waiting for us.",
+        closeModal: "Close",
         toastKiss: "Kiss sent to Kim Woo hyeon 💋",
         toastCooldown: "Already notified Woohyun recently — hearts still flying 🤍",
         musicOn: "♫ Playing",
         musicOff: "♫ Music",
         tiles: [
-          { title: "Your smile", detail: "The brightest thing across any time zone." },
+          { title: "Your voice", detail: "The comfort I replay whenever the day feels long." },
           { title: "청혼 (Proposal)", detail: "A song that quietly carries my heart for you." },
-          { title: "My Girl", detail: "Easy, warm, and always playing when I miss you." },
-          { title: "Sweet scent", detail: "Soft vanilla notes and memories waiting for May." }
+          { title: "My Girl", detail: "Warm, familiar, and always playing when I miss you." },
+          { title: "March in Mérida", detail: "Sweet vanilla air, your hand in mine, no more distance." }
         ]
       },
       es: {
@@ -603,13 +675,15 @@
         introSub: "Una carta de Navidad de Kim Woo hyeon con cariño",
         letterMeta: "Navidad 2026 · Corea ✈ Mérida",
         letterGreeting: "Querida Danna,",
-        letterP1: "Aunque esta Navidad nos separen kilómetros entre Gwangju y Mérida, eres lo más cálido de cada uno de mis días.",
-        letterP2: "Gracias por tu paciencia, tus notas de voz y por hacer que la distancia pese menos. No veo la hora de abrazarte el 1 de mayo de 2027.",
+        letterP1: "Aunque esta Navidad nos separen kilómetros entre Gwangju y Mérida, eres lo primero que pienso al despertar y lo más tranquilo de mi noche.",
+        letterP2: "Cada nota de voz, cada risa y cada día de espera nos acercan al 20 de marzo de 2027, cuando por fin te abrace en persona.",
         countdownCaption: "Cuenta regresiva para vernos en Mérida 🇲🇽",
         lblDays: "DÍAS", lblHours: "HORAS", lblMins: "MIN", lblSecs: "SEG",
         letterSign: "Con todo mi cariño,<br /><strong>Kim Woo hyeon</strong>",
         kissInline: "💌 Toca para enviar un beso",
         foldBtn: "Cerrar sobre",
+        prevPage: "← Ant.",
+        nextPage: "Sig. →",
         memoryMeta: "Toca cada tarjeta para descubrir",
         memoryTitle: "Pequeñas cosas que amo de ti",
         endingEyebrow: "Feliz Navidad y Próspero Año Nuevo",
@@ -617,21 +691,24 @@
         sendKiss: "💋 Enviar un beso de vuelta a Woohyun",
         kissCounter: (n) => `Besos enviados: ${n}`,
         footerRoute: "Corea ✈ Mérida · Diciembre 2026",
+        modalCopy: "El 20 de marzo de 2027 (hora de Mérida) nos está esperando.",
+        closeModal: "Cerrar",
         toastKiss: "Beso enviado a Kim Woo hyeon 💋",
         toastCooldown: "Ya avisamos a Woohyun hace poco — ¡los corazones siguen! 🤍",
         musicOn: "♫ Sonando",
         musicOff: "♫ Música",
         tiles: [
-          { title: "Tu sonrisa", detail: "Lo más luminoso en cualquier zona horaria." },
+          { title: "Tu voz", detail: "El abrigo que repito cuando el día se hace largo." },
           { title: "청혼 (Propuesta)", detail: "Una canción que guarda en silencio lo que siento por ti." },
-          { title: "My Girl", detail: "Suave y cálida cada vez que te extraño." },
-          { title: "Aroma dulce", detail: "Notas dulces y recuerdos esperando mayo." }
+          { title: "My Girl", detail: "Cálida y cercana cada vez que te extraño." },
+          { title: "Marzo en Mérida", detail: "Aire dulce, tu mano en la mía y sin distancia." }
         ]
       }
     };
 
     let currentLang = "en";
-    const revealed = new Set([0]);
+    let currentPage = 0;
+    const revealed = new Set(); // 시작 시 모두 닫힘
     let kissCount = Number(localStorage.getItem("danna_kiss_count") || "0");
 
     const $ = (id) => document.getElementById(id);
@@ -676,6 +753,31 @@
       });
     }
 
+    function renderPages(scrollTop = false) {
+      const pages = Array.from(document.querySelectorAll(".page-panel"));
+      pages.forEach((panel, idx) => {
+        panel.classList.toggle("active", idx === currentPage);
+      });
+
+      const dotsWrap = $("pageDots");
+      dotsWrap.innerHTML = "";
+      pages.forEach((_, idx) => {
+        const dot = document.createElement("span");
+        dot.className = `page-dot ${idx === currentPage ? "active" : ""}`;
+        dotsWrap.appendChild(dot);
+      });
+
+      const t = COPY[currentLang];
+      $("prevPageBtn").textContent = t.prevPage;
+      $("nextPageBtn").textContent = t.nextPage;
+      $("prevPageBtn").disabled = currentPage === 0;
+      $("nextPageBtn").disabled = currentPage === pages.length - 1;
+
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
     function applyLang(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
@@ -706,8 +808,11 @@
       $("sendKissBtn").textContent = t.sendKiss;
       $("kissCounterNote").textContent = t.kissCounter(kissCount);
       $("footerRoute").textContent = t.footerRoute;
+      $("modalCopy").textContent = t.modalCopy;
+      $("closeModalBtn").textContent = t.closeModal;
       $("musicBtn").textContent = audioState.playing ? t.musicOn : t.musicOff;
       renderMemories();
+      renderPages(false);
       updateCountdowns();
     }
 
@@ -821,7 +926,8 @@
     function openLetter() {
       $("envelopeScreen").style.display = "none";
       $("letterStack").classList.add("open");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      currentPage = 0;
+      renderPages(true);
     }
 
     function foldLetter() {
@@ -849,6 +955,19 @@
     $("openEnvelopeBtn").addEventListener("click", openLetter);
     $("openCta").addEventListener("click", openLetter);
     $("foldBtn").addEventListener("click", foldLetter);
+    $("prevPageBtn").addEventListener("click", () => {
+      if (currentPage > 0) {
+        currentPage -= 1;
+        renderPages(true);
+      }
+    });
+    $("nextPageBtn").addEventListener("click", () => {
+      const total = document.querySelectorAll(".page-panel").length;
+      if (currentPage < total - 1) {
+        currentPage += 1;
+        renderPages(true);
+      }
+    });
     $("sendKissBtn").addEventListener("click", handleSendKiss);
     $("kissInlineBtn").addEventListener("click", handleSendKiss);
     $("musicBtn").addEventListener("click", toggleMusic);
