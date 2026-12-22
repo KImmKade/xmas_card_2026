@@ -284,26 +284,144 @@
       font-size: 15px;
     }
 
-    .route-box {
+    /* Boarding Pass Countdown */
+    .boarding-ticket {
+      position: relative;
       margin: 14px 0;
-      padding: 14px 12px;
-      border-radius: 16px;
-      background: #4e0f18;
+      border-radius: 18px;
+      background: linear-gradient(165deg, #fffdf8 0%, #f5ead6 100%);
+      color: var(--ink);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(56, 9, 16, 0.14);
+      overflow: hidden;
+    }
+
+    .ticket-main {
+      padding: 13px 14px 12px;
+      background: linear-gradient(135deg, #4e0f18 0%, #6b1623 100%);
       color: var(--cream);
-      border: 1px solid var(--gold);
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .ticket-route {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .airport {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .airport:last-child {
+      text-align: right;
+    }
+
+    .airport-code {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold-bright);
+    }
+
+    .airport-city {
+      font-size: 11px;
+      color: var(--cream-soft);
+      margin-top: 2px;
+    }
+
+    .flight-path {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flight-line {
+      flex: 1;
+      height: 1px;
+      border-top: 1.5px dashed rgba(246, 223, 171, 0.55);
+    }
+
+    .flight-plane {
+      font-size: 14px;
+      color: var(--gold-bright);
+    }
+
+    .ticket-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(229, 193, 123, 0.25);
+      font-size: 11px;
+    }
+
+    .meta-lbl {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+
+    .ticket-meta strong {
+      font-size: 11.5px;
+      color: var(--cream);
+    }
+
+    .ticket-stub {
+      position: relative;
+      padding: 12px 13px 13px;
+      border-top: 2px dashed rgba(74, 17, 24, 0.28);
       text-align: center;
+    }
+
+    .ticket-stub::before,
+    .ticket-stub::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1.5px solid var(--gold);
+    }
+
+    .ticket-stub::before { left: -9px; }
+    .ticket-stub::after { right: -9px; }
+
+    .stub-caption {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--burgundy-mid);
+      margin-bottom: 6px;
     }
 
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin: 10px 0 8px;
+      margin: 6px 0 8px;
     }
 
     .count-cell {
-      background: rgba(251, 244, 230, 0.12);
-      border: 1px solid rgba(229, 193, 123, 0.45);
+      background: rgba(78, 15, 24, 0.08);
+      border: 1px solid rgba(78, 15, 24, 0.18);
       border-radius: 12px;
       padding: 8px 4px;
     }
@@ -313,23 +431,24 @@
       font-family: Georgia, serif;
       font-size: 20px;
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--burgundy-mid);
     }
 
     .count-label {
       font-size: 10px;
       letter-spacing: 0.08em;
-      color: var(--cream-soft);
+      color: var(--ink-muted);
     }
 
     .dplus-chip {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 2px;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
-      background: rgba(229, 193, 123, 0.18);
-      color: var(--gold-bright);
+      background: rgba(78, 15, 24, 0.12);
+      color: var(--burgundy-mid);
+      font-weight: 700;
     }
 
     /* 2x2 Memory Cards */
@@ -645,15 +764,55 @@
             Cada nota de voz, cada risa y cada día de espera nos acercan al 20 de marzo de 2027, cuando por fin te abrace en persona.
           </p>
 
-          <div class="route-box">
-            <div id="countdownCaption">Cuenta regresiva para vernos en Mérida 🇲🇽</div>
-            <div class="countdown-grid">
-              <div class="count-cell"><span class="count-num" id="cdDays">0</span><span class="count-label" id="lblDays">DÍAS</span></div>
-              <div class="count-cell"><span class="count-num" id="cdHours">00</span><span class="count-label" id="lblHours">HORAS</span></div>
-              <div class="count-cell"><span class="count-num" id="cdMins">00</span><span class="count-label" id="lblMins">MIN</span></div>
-              <div class="count-cell"><span class="count-num" id="cdSecs">00</span><span class="count-label" id="lblSecs">SEG</span></div>
+          <div class="boarding-ticket" aria-label="Boarding pass countdown">
+            <div class="ticket-main">
+              <div class="ticket-top">
+                <span class="ticket-airline" id="ticketAirline">AIR DANNA · 2027</span>
+                <span class="ticket-class" id="ticketClass">CONTIGO</span>
+              </div>
+
+              <div class="ticket-route">
+                <div class="airport">
+                  <span class="airport-code">GWJ</span>
+                  <span class="airport-city" id="originCity">Gwangju</span>
+                </div>
+                <div class="flight-path" aria-hidden="true">
+                  <span class="flight-line"></span>
+                  <span class="flight-plane">✈</span>
+                  <span class="flight-line"></span>
+                </div>
+                <div class="airport">
+                  <span class="airport-code">MID</span>
+                  <span class="airport-city">Mérida</span>
+                </div>
+              </div>
+
+              <div class="ticket-meta">
+                <div>
+                  <span class="meta-lbl" id="lblFlightDate">FECHA</span>
+                  <strong>20 MAR 2027</strong>
+                </div>
+                <div>
+                  <span class="meta-lbl" id="lblFlightTime">HORA</span>
+                  <strong>16:28 CST</strong>
+                </div>
+                <div>
+                  <span class="meta-lbl" id="lblSeat">ASIENTO</span>
+                  <strong>NEXT TO YOU</strong>
+                </div>
+              </div>
             </div>
-            <div class="dplus-chip" id="dplusText">Juntos · D+...</div>
+
+            <div class="ticket-stub">
+              <div class="stub-caption" id="countdownCaption">Cuenta regresiva para vernos en Mérida 🇲🇽</div>
+              <div class="countdown-grid">
+                <div class="count-cell"><span class="count-num" id="cdDays">0</span><span class="count-label" id="lblDays">DÍAS</span></div>
+                <div class="count-cell"><span class="count-num" id="cdHours">00</span><span class="count-label" id="lblHours">HORAS</span></div>
+                <div class="count-cell"><span class="count-num" id="cdMins">00</span><span class="count-label" id="lblMins">MIN</span></div>
+                <div class="count-cell"><span class="count-num" id="cdSecs">00</span><span class="count-label" id="lblSecs">SEG</span></div>
+              </div>
+              <div class="dplus-chip" id="dplusText">Juntos · D+...</div>
+            </div>
           </div>
 
           <p id="letterSign">Con todo mi cariño,<br /><strong>Kim Woo hyeon</strong></p>
@@ -692,7 +851,7 @@
         <section class="card ending-card">
           <div class="eyebrow" style="color: var(--burgundy-mid);" id="endingEyebrow">Feliz Navidad y Próspero Año Nuevo</div>
           <h2 id="endingTitle">Hasta abrazarte en Mérida</h2>
-          <div class="ending-route" id="endingRouteBadge">Gwangju → Ciudad de México → Mérida · 2027-03-20</div>
+          <div class="ending-route" id="endingRouteBadge">Gwangju → Mérida · 2027-03-20</div>
           <button class="cta-gold" id="sendKissBtn" type="button">💋 Enviar un beso de vuelta a Woohyun</button>
           <div class="footer-note" id="kissCounterNote">Besos enviados: 0</div>
           <div class="footer-note" id="footerRoute">Corea ✈ Mérida · Diciembre 2026</div>
@@ -747,6 +906,10 @@
         letterGreeting: "Dear Danna,",
         letterP1: "Even though miles sit between Gwangju and Mérida this Christmas, you are the first thought in my morning and the calmest part of my night.",
         letterP2: "Every voice note, every laugh, and every day we wait brings us closer to March 20, 2027—when I finally get to hold you in person.",
+        ticketClass: "FIRST LOVE",
+        lblFlightDate: "DATE",
+        lblFlightTime: "TIME",
+        lblSeat: "SEAT",
         countdownCaption: "Counting down until we meet in Mérida 🇲🇽",
         lblDays: "DAYS", lblHours: "HOURS", lblMins: "MIN", lblSecs: "SEC",
         letterSign: "With all my love,<br /><strong>Kim Woo hyeon</strong>",
@@ -762,7 +925,7 @@
         resetTodo: "Reset checks",
         endingEyebrow: "Merry Christmas & Happy New Year",
         endingTitle: "Until I hold you in Mérida",
-        endingRouteBadge: "Gwangju → Mexico City → Mérida · 2027-03-20",
+        endingRouteBadge: "Gwangju → Mérida · 2027-03-20",
         sendKiss: "💋 Send a Kiss back to Woohyun",
         kissCounter: (n) => `Kisses sent: ${n}`,
         footerRoute: "Korea ✈ Mérida · December 2026",
@@ -797,6 +960,10 @@
         letterGreeting: "Querida Danna,",
         letterP1: "Aunque esta Navidad nos separen kilómetros entre Gwangju y Mérida, eres lo primero que pienso al despertar y lo más tranquilo de mi noche.",
         letterP2: "Cada nota de voz, cada risa y cada día de espera nos acercan al 20 de marzo de 2027, cuando por fin te abrace en persona.",
+        ticketClass: "CONTIGO",
+        lblFlightDate: "FECHA",
+        lblFlightTime: "HORA",
+        lblSeat: "ASIENTO",
         countdownCaption: "Cuenta regresiva para vernos en Mérida 🇲🇽",
         lblDays: "DÍAS", lblHours: "HORAS", lblMins: "MIN", lblSecs: "SEG",
         letterSign: "Con todo mi cariño,<br /><strong>Kim Woo hyeon</strong>",
@@ -812,7 +979,7 @@
         resetTodo: "Reiniciar marcas",
         endingEyebrow: "Feliz Navidad y Próspero Año Nuevo",
         endingTitle: "Hasta abrazarte en Mérida",
-        endingRouteBadge: "Gwangju → Ciudad de México → Mérida · 2027-03-20",
+        endingRouteBadge: "Gwangju → Mérida · 2027-03-20",
         sendKiss: "💋 Enviar un beso de vuelta a Woohyun",
         kissCounter: (n) => `Besos enviados: ${n}`,
         footerRoute: "Corea ✈ Mérida · Diciembre 2026",
@@ -961,6 +1128,10 @@
       $("letterGreeting").textContent = t.letterGreeting;
       $("letterP1").textContent = t.letterP1;
       $("letterP2").textContent = t.letterP2;
+      $("ticketClass").textContent = t.ticketClass;
+      $("lblFlightDate").textContent = t.lblFlightDate;
+      $("lblFlightTime").textContent = t.lblFlightTime;
+      $("lblSeat").textContent = t.lblSeat;
       $("countdownCaption").textContent = t.countdownCaption;
       $("lblDays").textContent = t.lblDays;
       $("lblHours").textContent = t.lblHours;
@@ -1106,8 +1277,24 @@
     }
 
     function startMusicIfNeeded() {
+      const t = COPY[currentLang];
       if (audioState.playing) return;
-      toggleMusic();
+
+      if (CONFIG.audioUrl) {
+        if (!audioState.el) {
+          audioState.el = new Audio(CONFIG.audioUrl);
+          audioState.el.loop = true;
+        }
+        audioState.el.play().then(() => {
+          audioState.playing = true;
+          $("musicBtn").textContent = t.musicOn;
+        }).catch(() => {
+          audioState.el = null;
+          toggleMusic();
+        });
+      } else {
+        toggleMusic();
+      }
     }
 
     function openLetter() {
