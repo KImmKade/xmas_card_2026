@@ -451,7 +451,7 @@
       font-weight: 700;
     }
 
-    /* 2x2 Memory Cards */
+    /* 6 Memory Cards (2 columns x 3 rows) */
     .memory-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -460,7 +460,7 @@
     }
 
     .memory-tile {
-      min-height: 118px;
+      min-height: 114px;
       border-radius: 16px;
       border: 1.5px solid rgba(180, 138, 65, 0.65);
       background: linear-gradient(160deg, #5a111b, #380910);
@@ -824,7 +824,7 @@
         </article>
       </section>
 
-      <!-- Page 2: 2x2 Memory Cards -->
+      <!-- Page 2: 6 Memory Cards -->
       <section class="page-panel" data-page="1">
         <section class="card">
           <div class="card-meta" id="memoryMeta">Toca cada tarjeta para descubrir</div>
@@ -884,15 +884,10 @@
 
   <script>
     const CONFIG = {
-      // Mérida (CST, UTC-6) 기준 2027-03-20 16:28:00
       reunionTargetIso: "2027-03-20T16:28:00-06:00",
-      // 둘이 맺어진 날 (YYYY-MM-DD, 비워두면 D+ 숨김)
       anniversaryDate: "2026-04-03",
-      // Formspree 엔드포인트
       notifyEndpoint: "https://formspree.io/f/xvkrwvaa",
-      // 저장소 루트에 업로드한 MP3
       audioUrl: "./christmas_music.mp3",
-      // 연타 알림 방지 쿨다운 (기본 5분)
       notifyCooldownMs: 5 * 60 * 1000
     };
 
@@ -917,7 +912,7 @@
         foldBtn: "Fold Envelope",
         prevPage: "← Prev",
         nextPage: "Next →",
-        memoryMeta: "Tap each card to reveal",
+        memoryMeta: "Tap each card to reveal (6)",
         memoryTitle: "Little things I love about you",
         todoMeta: "Page 3 · Checklist",
         todoTitle: "Mérida To-Do List",
@@ -941,7 +936,9 @@
           { title: "Your voice", detail: "The comfort I replay whenever the day feels long." },
           { title: "청혼 (Proposal)", detail: "A song that quietly carries my heart for you." },
           { title: "My Girl", detail: "Warm, familiar, and always playing when I miss you." },
-          { title: "March in Mérida", detail: "Sweet vanilla air, your hand in mine, no more distance." }
+          { title: "March in Mérida", detail: "Sweet vanilla air, your hand in mine, no more distance." },
+          { title: "Your patience", detail: "Staying with me across time zones without ever letting go." },
+          { title: "Our future", detail: "Ordinary mornings together that will feel like magic." }
         ],
         todos: [
           { title: "The First Hug", detail: "Hold each other for a long moment the second we meet." },
@@ -971,7 +968,7 @@
         foldBtn: "Cerrar sobre",
         prevPage: "← Ant.",
         nextPage: "Sig. →",
-        memoryMeta: "Toca cada tarjeta para descubrir",
+        memoryMeta: "Toca cada tarjeta para descubrir (6)",
         memoryTitle: "Pequeñas cosas que amo de ti",
         todoMeta: "Página 3 · Lista",
         todoTitle: "Cosas por hacer en Mérida",
@@ -995,7 +992,9 @@
           { title: "Tu voz", detail: "El abrigo que repito cuando el día se hace largo." },
           { title: "청혼 (Propuesta)", detail: "Una canción que guarda en silencio lo que siento por ti." },
           { title: "My Girl", detail: "Cálida y cercana cada vez que te extraño." },
-          { title: "Marzo en Mérida", detail: "Aire dulce, tu mano en la mía y sin distancia." }
+          { title: "Marzo en Mérida", detail: "Aire dulce, tu mano en la mía y sin distancia." },
+          { title: "Tu paciencia", detail: "Esperarme entre husos horarios sin soltarme nunca." },
+          { title: "Nuestro futuro", detail: "Las mañanas sencillas juntos que sabrán a magia." }
         ],
         todos: [
           { title: "El primer abrazo", detail: "Darnos un abrazo largo en cuanto nos veamos." },
@@ -1046,7 +1045,7 @@
         btn.type = "button";
         btn.className = `memory-tile ${revealed.has(idx) ? "revealed" : ""}`;
         btn.innerHTML = `
-          <span class="memory-title">${revealed.has(idx) ? item.title : "? · Tap"}</span>
+          <span class="memory-title">${revealed.has(idx) ? item.title : `${idx + 1} · Tap`}</span>
           <span class="memory-detail">${item.detail}</span>
         `;
         btn.addEventListener("click", () => {
@@ -1222,7 +1221,6 @@
       }
     }
 
-    // Minimal manual audio toggle (no autoplay)
     const audioState = { playing: false, ctx: null, timer: null, el: null };
     function toggleMusic() {
       const t = COPY[currentLang];
