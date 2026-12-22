@@ -8,12 +8,12 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Feliz Navidad, Danna | Kim Woo hyeon</title>
 
-  <!-- 저장소 루트에 og.jpg 업로드 후 그대로 사용 가능 -->
+  <!-- 저장소 루트에 op.jpg 업로드 후 그대로 사용 가능 -->
   <meta name="description" content="Una carta de Navidad 2026 desde Gwangju hasta Mérida para Danna." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Feliz Navidad, Danna" />
   <meta property="og:description" content="Una carta de Navidad de Kim Woo hyeon · Corea ✈ Mérida" />
-  <meta property="og:image" content="https://kimmkade.github.io/xmas_card_2026/og.jpg" />
+  <meta property="og:image" content="https://kimmkade.github.io/xmas_card_2026/op.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <style>
@@ -150,9 +150,7 @@
       color: var(--burgundy-deep);
     }
 
-    /* ----------------------------------------------------
-       0. Mailbox Cover Screen (우체통 첫 표지)
-    ---------------------------------------------------- */
+    /* 0. Mailbox Cover Screen */
     .mailbox-screen {
       display: flex;
       flex-direction: column;
@@ -188,7 +186,7 @@
     .cover-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(30, 5, 9, 0.65) 0%, rgba(30, 5, 9, 0.15) 30%, rgba(30, 5, 9, 0.1) 70%, rgba(30, 5, 9, 0.55) 100%);
+      background: linear-gradient(180deg, rgba(30, 5, 9, 0.65) 0%, rgba(30, 5, 9, 0.15) 30%, rgba(30, 5, 9, 0.1) 70%, rgba(30, 5, 9, 0.62) 100%);
       z-index: 1;
       pointer-events: none;
     }
@@ -218,8 +216,8 @@
 
     .mailbox-trigger-area {
       position: absolute;
-      bottom: 25%;
-      left: 36%;
+      bottom: 35%;
+      left: 29%;
       z-index: 3;
       display: flex;
       flex-direction: column;
@@ -275,9 +273,7 @@
       text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
     }
 
-    /* ----------------------------------------------------
-       1. Envelope Intro Screen (봉투 인트로)
-    ---------------------------------------------------- */
+    /* 1. Envelope Intro Screen */
     .envelope-screen {
       display: none;
       flex-direction: column;
@@ -376,9 +372,7 @@
       transform: scale(0.98);
     }
 
-    /* ----------------------------------------------------
-       2. Letter Stack (4 Pages)
-    ---------------------------------------------------- */
+    /* 2. Letter Stack (4 Pages) */
     .letter-stack {
       display: none;
       flex-direction: column;
@@ -929,7 +923,7 @@
       </div>
     </header>
 
-    <!-- 0. Mailbox Cover Screen (우체통 표지) -->
+    <!-- 0. Mailbox Cover Screen -->
     <section class="mailbox-screen" id="mailboxScreen">
       <div class="cover-card" id="openMailboxBtn" role="button" aria-label="Abrir buzón">
         <div class="cover-overlay"></div>
@@ -950,7 +944,7 @@
       </div>
     </section>
 
-    <!-- 1. Envelope Screen (봉투 인트로) -->
+    <!-- 1. Envelope Screen -->
     <section class="envelope-screen" id="envelopeScreen">
       <div class="eyebrow" id="introEyebrow">Navidad 2026 · Gwangju → Mérida</div>
       <h1 class="hero-title" id="introTitle">¡Feliz Navidad,<br />Danna!</h1>
@@ -1519,7 +1513,6 @@
       }
     }
 
-    /* 3-Step Flow: mailbox -> envelope -> letter */
     function openEnvelopeStage() {
       $("mailboxScreen").style.display = "none";
       $("envelopeScreen").classList.add("open");
