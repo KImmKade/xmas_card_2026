@@ -151,9 +151,9 @@
     }
 
     /* ----------------------------------------------------
-       1. Cover / Mailbox Screen (우체통 표지)
+       0. Mailbox Cover Screen (우체통 첫 표지)
     ---------------------------------------------------- */
-    .envelope-screen {
+    .mailbox-screen {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -174,7 +174,7 @@
       box-shadow: var(--shadow-card);
       overflow: hidden;
       background-color: #1e0509;
-      background-image: url('./mailbox_hill.jpg'); /* attachment_2ce387_0.jpg 이미지 파일명 */
+      background-image: url('./mailbox_hill.jpg');
       background-size: cover;
       background-position: center;
       display: flex;
@@ -216,7 +216,6 @@
       text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9);
     }
 
-    /* Interactive Mailbox Badge (말풍선!) */
     .mailbox-trigger-area {
       position: absolute;
       bottom: 25%;
@@ -236,7 +235,7 @@
       padding: 6px 12px;
       font-size: 15px;
       font-weight: bold;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
       display: flex;
       align-items: center;
       gap: 3px;
@@ -269,18 +268,105 @@
       gap: 12px;
     }
 
+    .cover-sub {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+    }
+
+    /* ----------------------------------------------------
+       1. Envelope Intro Screen (봉투 인트로)
+    ---------------------------------------------------- */
+    .envelope-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100dvh - 88px);
+      text-align: center;
+      gap: 18px;
+      padding: 20px 8px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .envelope-screen.open {
+      display: flex;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 36px;
+      line-height: 1.12;
+      color: var(--gold-bright);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 16 / 10.5;
+      border: 1.5px solid #d4af6a;
+      border-radius: 18px;
+      background-color: #f5ead6;
+      background-image: linear-gradient(160deg, #fffaf0 0%, var(--cream-soft) 100%);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      forced-color-adjust: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 58%;
+      background-color: #e6cfa4;
+      background-image: linear-gradient(180deg, #f3e4c8, #e6cfa4);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-bottom: 1px solid rgba(180, 138, 65, 0.45);
+      forced-color-adjust: none;
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: #781320;
+      background-image: radial-gradient(circle at 35% 30%, #c63646, #781320 75%);
+      border: 2px solid rgba(246, 223, 171, 0.75);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      color: var(--gold-bright);
+      font-size: 26px;
+      display: grid;
+      place-items: center;
+      forced-color-adjust: none;
+    }
+
     .cta-gold {
       width: 100%;
-      max-width: 310px;
+      max-width: 340px;
       border: 0;
       border-radius: 999px;
-      padding: 13px 18px;
-      font-size: 14px;
+      padding: 14px 20px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--burgundy-deep);
       background-color: #e5c17b;
       background-image: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       cursor: pointer;
       transition: transform 0.15s ease;
       forced-color-adjust: none;
@@ -288,13 +374,6 @@
 
     .cta-gold:active {
       transform: scale(0.98);
-    }
-
-    .cover-sub {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--gold-bright);
-      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
     }
 
     /* ----------------------------------------------------
@@ -700,6 +779,16 @@
       cursor: pointer;
     }
 
+    .ghost-btn-light {
+      border: 1px solid rgba(229, 193, 123, 0.45);
+      background: transparent;
+      color: var(--gold-bright);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
     /* Bottom Page Navigation */
     .page-nav {
       position: sticky;
@@ -811,6 +900,13 @@
         background-color: #1a0407 !important;
         border-color: var(--gold) !important;
       }
+      #envelopeScreen .envelope-btn {
+        background: #f5ead6 !important;
+        border-color: #d4af6a !important;
+      }
+      #envelopeScreen .envelope-flap {
+        background: #e6cfa4 !important;
+      }
       .cta-gold {
         background: #e5c17b !important;
         color: var(--burgundy-deep) !important;
@@ -833,26 +929,40 @@
       </div>
     </header>
 
-    <!-- 1. Cover Screen with Mailbox Hill Image -->
-    <section class="envelope-screen" id="envelopeScreen">
-      <div class="cover-card" id="openEnvelopeBtn">
+    <!-- 0. Mailbox Cover Screen (우체통 표지) -->
+    <section class="mailbox-screen" id="mailboxScreen">
+      <div class="cover-card" id="openMailboxBtn" role="button" aria-label="Abrir buzón">
         <div class="cover-overlay"></div>
-        
+
         <div class="cover-header">
-          <div class="cover-eyebrow" id="introEyebrow">Navidad 2026 · Gwangju → Mérida</div>
-          <h1 class="cover-title" id="introTitle">¡Feliz Navidad,<br />Danna!</h1>
+          <div class="cover-eyebrow" id="coverEyebrow">Navidad 2026 · Gwangju → Mérida</div>
+          <h1 class="cover-title" id="coverTitle">¡Feliz Navidad,<br />Danna!</h1>
         </div>
 
-        <!-- Interactive mailbox trigger bubble over the mailbox location -->
         <div class="mailbox-trigger-area">
           <div class="heart-bubble">♥!</div>
         </div>
 
         <div class="cover-footer">
-          <button class="cta-gold" id="openCta" type="button">Toca el buzón para abrir</button>
-          <div class="cover-sub" id="introSub">Una carta de Navidad de Kim Woo hyeon con cariño</div>
+          <button class="cta-gold" id="mailboxCta" type="button">Toca el buzón para abrir</button>
+          <div class="cover-sub" id="coverSub">Una carta de Navidad de Kim Woo hyeon con cariño</div>
         </div>
       </div>
+    </section>
+
+    <!-- 1. Envelope Screen (봉투 인트로) -->
+    <section class="envelope-screen" id="envelopeScreen">
+      <div class="eyebrow" id="introEyebrow">Navidad 2026 · Gwangju → Mérida</div>
+      <h1 class="hero-title" id="introTitle">¡Feliz Navidad,<br />Danna!</h1>
+
+      <button class="envelope-btn" id="openEnvelopeBtn" type="button" aria-label="Abrir carta">
+        <span class="envelope-flap"></span>
+        <span class="wax-seal">♥</span>
+      </button>
+
+      <button class="cta-gold" id="openCta" type="button">Toca el sello para abrir</button>
+      <div class="eyebrow" id="introSub">Una carta de Navidad de Kim Woo hyeon con cariño</div>
+      <button class="ghost-btn-light" id="backToMailboxBtn" type="button">← Volver al buzón</button>
     </section>
 
     <!-- 2. Paged Letter Content (4 Pages) -->
@@ -1000,8 +1110,10 @@
       en: {
         introEyebrow: "Christmas 2026 · Gwangju → Mérida",
         introTitle: "Merry Christmas,<br />Danna!",
-        openCta: "Tap the mailbox to open",
+        mailboxCta: "Tap the mailbox to open",
+        openCta: "Tap the seal to open",
         introSub: "A Christmas letter from Kim Woo hyeon with love",
+        backToMailbox: "← Back to mailbox",
         letterMeta: "Christmas 2026 · Korea ✈ Mérida",
         letterGreeting: "Dear Danna,",
         letterP1: "Even though miles sit between Gwangju and Mérida this Christmas, you are the first thought in my morning and the calmest part of my night.",
@@ -1056,11 +1168,13 @@
       es: {
         introEyebrow: "Navidad 2026 · Gwangju → Mérida",
         introTitle: "¡Feliz Navidad,<br />Danna!",
-        openCta: "Toca el buzón para abrir",
+        mailboxCta: "Toca el buzón para abrir",
+        openCta: "Toca el sello para abrir",
         introSub: "Una carta de Navidad de Kim Woo hyeon con cariño",
+        backToMailbox: "← Volver al buzón",
         letterMeta: "Navidad 2026 · Corea ✈ Mérida",
         letterGreeting: "Querida Danna,",
-        letterP1: "Aunque esta Navidad nos separen kilómetros entre Gwangju y Mérida, eres lo primeiro que pienso al despertar y lo más tranquilo de mi noche.",
+        letterP1: "Aunque esta Navidad nos separen kilómetros entre Gwangju y Mérida, eres lo primero que pienso al despertar y lo más tranquilo de mi noche.",
         letterP2: "Cada nota de voz, cada risa y cada día de espera nos acercan al 20 de marzo de 2027, cuando por fin te abrace en persona.",
         ticketClass: "CONTIGO",
         lblFlightDate: "FECHA",
@@ -1224,10 +1338,15 @@
         b.classList.toggle("active", b.dataset.lang === currentLang);
       });
       const t = COPY[currentLang];
+      $("coverEyebrow").textContent = t.introEyebrow;
+      $("coverTitle").innerHTML = t.introTitle;
+      $("mailboxCta").textContent = t.mailboxCta;
+      $("coverSub").textContent = t.introSub;
       $("introEyebrow").textContent = t.introEyebrow;
       $("introTitle").innerHTML = t.introTitle;
       $("openCta").textContent = t.openCta;
       $("introSub").textContent = t.introSub;
+      $("backToMailboxBtn").textContent = t.backToMailbox;
       $("letterMeta").textContent = t.letterMeta;
       $("letterGreeting").textContent = t.letterGreeting;
       $("letterP1").textContent = t.letterP1;
@@ -1400,8 +1519,25 @@
       }
     }
 
+    /* 3-Step Flow: mailbox -> envelope -> letter */
+    function openEnvelopeStage() {
+      $("mailboxScreen").style.display = "none";
+      $("envelopeScreen").classList.add("open");
+      $("letterStack").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      startMusicIfNeeded();
+    }
+
+    function backToMailboxStage() {
+      $("envelopeScreen").classList.remove("open");
+      $("letterStack").classList.remove("open");
+      $("mailboxScreen").style.display = "flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function openLetter() {
-      $("envelopeScreen").style.display = "none";
+      $("mailboxScreen").style.display = "none";
+      $("envelopeScreen").classList.remove("open");
       $("letterStack").classList.add("open");
       currentPage = 0;
       renderPages(true);
@@ -1410,7 +1546,7 @@
 
     function foldLetter() {
       $("letterStack").classList.remove("open");
-      $("envelopeScreen").style.display = "flex";
+      $("envelopeScreen").classList.add("open");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1430,11 +1566,14 @@
       }
     }
 
-    $("openEnvelopeBtn").addEventListener("click", openLetter);
-    $("openCta").addEventListener("click", (e) => {
+    $("openMailboxBtn").addEventListener("click", openEnvelopeStage);
+    $("mailboxCta").addEventListener("click", (e) => {
       e.stopPropagation();
-      openLetter();
+      openEnvelopeStage();
     });
+    $("backToMailboxBtn").addEventListener("click", backToMailboxStage);
+    $("openEnvelopeBtn").addEventListener("click", openLetter);
+    $("openCta").addEventListener("click", openLetter);
     $("foldBtn").addEventListener("click", foldLetter);
     $("resetTodoBtn").addEventListener("click", () => {
       checkedTodos = new Set();
