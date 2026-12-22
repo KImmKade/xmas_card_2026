@@ -150,7 +150,9 @@
       color: var(--burgundy-deep);
     }
 
-    /* Envelope Intro */
+    /* ----------------------------------------------------
+       1. Cover / Mailbox Screen (우체통 표지)
+    ---------------------------------------------------- */
     .envelope-screen {
       display: flex;
       flex-direction: column;
@@ -158,88 +160,146 @@
       justify-content: center;
       min-height: calc(100dvh - 88px);
       text-align: center;
-      gap: 18px;
-      padding: 20px 8px;
+      gap: 16px;
+      padding: 10px 8px;
     }
 
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .hero-title {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 36px;
-      line-height: 1.12;
-      color: var(--gold-bright);
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
-    }
-
-    .envelope-btn {
+    .cover-card {
       position: relative;
       width: 100%;
-      max-width: 340px;
-      aspect-ratio: 16 / 10.5;
-      border: 1.5px solid var(--gold);
-      border-radius: 18px;
-      background-color: #f7eedc;
-      background-image: linear-gradient(160deg, #fffaf0 0%, var(--cream-soft) 100%);
+      max-width: 360px;
+      aspect-ratio: 3 / 4.4;
+      border-radius: 24px;
+      border: 2px solid var(--gold);
       box-shadow: var(--shadow-card);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
       overflow: hidden;
+      background-color: #1e0509;
+      background-image: url('./mailbox_hill.jpg'); /* attachment_2ce387_0.jpg 이미지 파일명 */
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 18px 20px;
+      cursor: pointer;
       forced-color-adjust: none;
     }
 
-    .envelope-flap {
+    .cover-overlay {
       position: absolute;
-      inset: 0 0 auto 0;
-      height: 58%;
-      background-color: #ecd7b2;
-      background-image: linear-gradient(180deg, #f3e4c8, #e6cfa4);
-      clip-path: polygon(0 0, 50% 100%, 100% 0);
-      border-bottom: 1px solid rgba(180, 138, 65, 0.45);
-      forced-color-adjust: none;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(30, 5, 9, 0.65) 0%, rgba(30, 5, 9, 0.15) 30%, rgba(30, 5, 9, 0.1) 70%, rgba(30, 5, 9, 0.55) 100%);
+      z-index: 1;
+      pointer-events: none;
     }
 
-    .wax-seal {
+    .cover-header {
       position: relative;
       z-index: 2;
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background-color: #781320;
-      background-image: radial-gradient(circle at 35% 30%, #c63646, #781320 75%);
-      border: 2px solid rgba(246, 223, 171, 0.75);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .cover-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
       color: var(--gold-bright);
-      font-size: 26px;
-      display: grid;
-      place-items: center;
-      forced-color-adjust: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+      margin-bottom: 6px;
+    }
+
+    .cover-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      line-height: 1.15;
+      color: #fffdf8;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Interactive Mailbox Badge (말풍선!) */
+    .mailbox-trigger-area {
+      position: absolute;
+      bottom: 25%;
+      left: 36%;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    .heart-bubble {
+      background: #c63646;
+      border: 1.5px solid var(--gold-bright);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 15px;
+      font-weight: bold;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      position: relative;
+      animation: pulseBubble 1.8s infinite ease-in-out;
+    }
+
+    .heart-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: #c63646 transparent transparent;
+    }
+
+    @keyframes pulseBubble {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 16px rgba(198, 54, 70, 0.5); }
+      50% { transform: scale(1.08); box-shadow: 0 8px 22px rgba(198, 54, 70, 0.75); }
+    }
+
+    .cover-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
     .cta-gold {
       width: 100%;
-      max-width: 340px;
+      max-width: 310px;
       border: 0;
       border-radius: 999px;
-      padding: 14px 20px;
-      font-size: 15px;
+      padding: 13px 18px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--burgundy-deep);
-      background-color: #edd096;
+      background-color: #e5c17b;
       background-image: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
       cursor: pointer;
+      transition: transform 0.15s ease;
       forced-color-adjust: none;
     }
 
-    /* Letter Content */
+    .cta-gold:active {
+      transform: scale(0.98);
+    }
+
+    .cover-sub {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+    }
+
+    /* ----------------------------------------------------
+       2. Letter Stack (4 Pages)
+    ---------------------------------------------------- */
     .letter-stack {
       display: none;
       flex-direction: column;
@@ -470,7 +530,7 @@
       font-weight: 700;
     }
 
-    /* 6 Memory Cards (2 columns x 3 rows) */
+    /* 6 Memory Cards */
     .memory-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -745,19 +805,16 @@
       100% { opacity: 0; transform: translate(-50%, -110px) scale(1.35); }
     }
 
-    /* 삼성 인터넷 첫 화면(봉투·CTA) 반전 우회 */
-    #envelopeScreen .envelope-btn {
-      background: #f5ead6;
-      border-color: #d4af6a;
-    }
-
-    #envelopeScreen .envelope-flap {
-      background: #e6cfa4;
-    }
-
-    #envelopeScreen .cta-gold {
-      background: #e5c17b;
-      color: #380910;
+    /* 갤럭시 다크모드 전용 보정 */
+    @media (prefers-color-scheme: dark) {
+      .cover-card {
+        background-color: #1a0407 !important;
+        border-color: var(--gold) !important;
+      }
+      .cta-gold {
+        background: #e5c17b !important;
+        color: var(--burgundy-deep) !important;
+      }
     }
   </style>
 </head>
@@ -776,18 +833,26 @@
       </div>
     </header>
 
-    <!-- 1. Envelope Screen -->
+    <!-- 1. Cover Screen with Mailbox Hill Image -->
     <section class="envelope-screen" id="envelopeScreen">
-      <div class="eyebrow" id="introEyebrow">Navidad 2026 · Gwangju → Mérida</div>
-      <h1 class="hero-title" id="introTitle">¡Feliz Navidad,<br />Danna!</h1>
+      <div class="cover-card" id="openEnvelopeBtn">
+        <div class="cover-overlay"></div>
+        
+        <div class="cover-header">
+          <div class="cover-eyebrow" id="introEyebrow">Navidad 2026 · Gwangju → Mérida</div>
+          <h1 class="cover-title" id="introTitle">¡Feliz Navidad,<br />Danna!</h1>
+        </div>
 
-      <button class="envelope-btn" id="openEnvelopeBtn" type="button" aria-label="Abrir carta">
-        <span class="envelope-flap"></span>
-        <span class="wax-seal">♥</span>
-      </button>
+        <!-- Interactive mailbox trigger bubble over the mailbox location -->
+        <div class="mailbox-trigger-area">
+          <div class="heart-bubble">♥!</div>
+        </div>
 
-      <button class="cta-gold" id="openCta" type="button">Toca el sello para abrir</button>
-      <div class="eyebrow" id="introSub">Una carta de Navidad de Kim Woo hyeon con cariño</div>
+        <div class="cover-footer">
+          <button class="cta-gold" id="openCta" type="button">Toca el buzón para abrir</button>
+          <div class="cover-sub" id="introSub">Una carta de Navidad de Kim Woo hyeon con cariño</div>
+        </div>
+      </div>
     </section>
 
     <!-- 2. Paged Letter Content (4 Pages) -->
@@ -935,7 +1000,7 @@
       en: {
         introEyebrow: "Christmas 2026 · Gwangju → Mérida",
         introTitle: "Merry Christmas,<br />Danna!",
-        openCta: "Tap the seal to open",
+        openCta: "Tap the mailbox to open",
         introSub: "A Christmas letter from Kim Woo hyeon with love",
         letterMeta: "Christmas 2026 · Korea ✈ Mérida",
         letterGreeting: "Dear Danna,",
@@ -991,11 +1056,11 @@
       es: {
         introEyebrow: "Navidad 2026 · Gwangju → Mérida",
         introTitle: "¡Feliz Navidad,<br />Danna!",
-        openCta: "Toca el sello para abrir",
+        openCta: "Toca el buzón para abrir",
         introSub: "Una carta de Navidad de Kim Woo hyeon con cariño",
         letterMeta: "Navidad 2026 · Corea ✈ Mérida",
         letterGreeting: "Querida Danna,",
-        letterP1: "Aunque esta Navidad nos separen kilómetros entre Gwangju y Mérida, eres lo primero que pienso al despertar y lo más tranquilo de mi noche.",
+        letterP1: "Aunque esta Navidad nos separen kilómetros entre Gwangju y Mérida, eres lo primeiro que pienso al despertar y lo más tranquilo de mi noche.",
         letterP2: "Cada nota de voz, cada risa y cada día de espera nos acercan al 20 de marzo de 2027, cuando por fin te abrace en persona.",
         ticketClass: "CONTIGO",
         lblFlightDate: "FECHA",
@@ -1366,7 +1431,10 @@
     }
 
     $("openEnvelopeBtn").addEventListener("click", openLetter);
-    $("openCta").addEventListener("click", openLetter);
+    $("openCta").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openLetter();
+    });
     $("foldBtn").addEventListener("click", foldLetter);
     $("resetTodoBtn").addEventListener("click", () => {
       checkedTodos = new Set();
