@@ -377,9 +377,101 @@
       display: none;
     }
 
+    /* Mérida To-Do List */
+    .todo-progress {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(91, 17, 28, 0.1);
+      color: var(--burgundy-mid);
+      margin-bottom: 10px;
+    }
+
+    .todo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .todo-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(180, 138, 65, 0.55);
+      background: #fffdf8;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .todo-item:active {
+      transform: scale(0.99);
+    }
+
+    .todo-item.done {
+      background: #f5ead6;
+      border-color: var(--burgundy-mid);
+    }
+
+    .todo-box {
+      flex: 0 0 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 7px;
+      border: 1.5px solid var(--burgundy-mid);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cream);
+      background: transparent;
+    }
+
+    .todo-item.done .todo-box {
+      background: var(--burgundy-mid);
+    }
+
+    .todo-copy strong {
+      display: block;
+      font-size: 14px;
+      color: var(--burgundy-mid);
+    }
+
+    .todo-copy span {
+      display: block;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .todo-item.done .todo-copy strong,
+    .todo-item.done .todo-copy span {
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+
     /* Ending */
     .ending-card {
       text-align: center;
+    }
+
+    .ending-route {
+      margin: 12px auto 16px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #f4e8d2;
+      border: 1px solid rgba(180, 138, 65, 0.65);
+      color: var(--burgundy-mid);
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .footer-note {
@@ -539,7 +631,7 @@
       <div class="eyebrow" id="introSub">A Christmas letter from Kim Woo hyeon with love</div>
     </section>
 
-    <!-- 2. Paged Letter Content -->
+    <!-- 2. Paged Letter Content (4 Pages) -->
     <main class="letter-stack" id="letterStack">
       <!-- Page 1: Letter -->
       <section class="page-panel active" data-page="0">
@@ -582,11 +674,25 @@
         </section>
       </section>
 
-      <!-- Page 3: Ending -->
+      <!-- Page 3: Mérida To-Do List -->
       <section class="page-panel" data-page="2">
+        <section class="card">
+          <div class="card-meta" id="todoMeta">Page 3 · Checklist</div>
+          <h2 id="todoTitle">Mérida To-Do List</h2>
+          <div class="todo-progress" id="todoProgress">Checked: 0 / 5</div>
+          <div class="todo-list" id="todoList"></div>
+          <div class="secondary-actions">
+            <button class="ghost-btn" id="resetTodoBtn" type="button">Reset checks</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page 4: Ending & Kiss -->
+      <section class="page-panel" data-page="3">
         <section class="card ending-card">
           <div class="eyebrow" style="color: var(--burgundy-mid);" id="endingEyebrow">Merry Christmas &amp; Happy New Year</div>
           <h2 id="endingTitle">Until I hold you in Mérida</h2>
+          <div class="ending-route" id="endingRouteBadge">Gwangju → Mexico City → Mérida · 2027-03-20</div>
           <button class="cta-gold" id="sendKissBtn" type="button">💋 Send a Kiss back to Woohyun</button>
           <div class="footer-note" id="kissCounterNote">Kisses sent: 0</div>
           <div class="footer-note" id="footerRoute">Korea ✈ Mérida · December 2026</div>
@@ -623,11 +729,11 @@
       reunionTargetIso: "2027-03-20T16:28:00-06:00",
       // 둘이 맺어진 날 (YYYY-MM-DD, 비워두면 D+ 숨김)
       anniversaryDate: "2026-04-03",
-      // 선택: Formspree 또는 Web3Forms 엔드포인트 (비워두면 로컬 반응만 실행)
+      // Formspree 엔드포인트
       notifyEndpoint: "https://formspree.io/f/xvkrwvaa",
-      // 선택: 직접 호스팅한 MP3/OGG URL (비워두면 내장 부드러운 차임 톤 토글)
+      // 저장소 루트에 업로드한 MP3
       audioUrl: "./christmas_music.mp3",
-      // 연타 알림 방지 쿨다운 (밀리초, 기본 5분)
+      // 연타 알림 방지 쿨다운 (기본 5분)
       notifyCooldownMs: 5 * 60 * 1000
     };
 
@@ -650,8 +756,13 @@
         nextPage: "Next →",
         memoryMeta: "Tap each card to reveal",
         memoryTitle: "Little things I love about you",
+        todoMeta: "Page 3 · Checklist",
+        todoTitle: "Mérida To-Do List",
+        todoProgress: (done, total) => `Checked: ${done} / ${total}`,
+        resetTodo: "Reset checks",
         endingEyebrow: "Merry Christmas & Happy New Year",
         endingTitle: "Until I hold you in Mérida",
+        endingRouteBadge: "Gwangju → Mexico City → Mérida · 2027-03-20",
         sendKiss: "💋 Send a Kiss back to Woohyun",
         kissCounter: (n) => `Kisses sent: ${n}`,
         footerRoute: "Korea ✈ Mérida · December 2026",
@@ -666,6 +777,13 @@
           { title: "청혼 (Proposal)", detail: "A song that quietly carries my heart for you." },
           { title: "My Girl", detail: "Warm, familiar, and always playing when I miss you." },
           { title: "March in Mérida", detail: "Sweet vanilla air, your hand in mine, no more distance." }
+        ],
+        todos: [
+          { title: "The First Hug", detail: "Hold each other for a long moment the second we meet." },
+          { title: "Walk Through Mérida", detail: "Walk side by side with our hands locked." },
+          { title: "Real Photos Together", detail: "Take lots of pictures together—no more screenshots." },
+          { title: "Local Food & Sweets", detail: "Share warm meals and sweet treats in Mérida." },
+          { title: "Late Night Talk", detail: "Talk face-to-face under the night sky without a screen." }
         ]
       },
       es: {
@@ -686,8 +804,13 @@
         nextPage: "Sig. →",
         memoryMeta: "Toca cada tarjeta para descubrir",
         memoryTitle: "Pequeñas cosas que amo de ti",
+        todoMeta: "Página 3 · Lista",
+        todoTitle: "Cosas por hacer en Mérida",
+        todoProgress: (done, total) => `Marcadas: ${done} / ${total}`,
+        resetTodo: "Reiniciar marcas",
         endingEyebrow: "Feliz Navidad y Próspero Año Nuevo",
         endingTitle: "Hasta abrazarte en Mérida",
+        endingRouteBadge: "Gwangju → Ciudad de México → Mérida · 2027-03-20",
         sendKiss: "💋 Enviar un beso de vuelta a Woohyun",
         kissCounter: (n) => `Besos enviados: ${n}`,
         footerRoute: "Corea ✈ Mérida · Diciembre 2026",
@@ -702,6 +825,13 @@
           { title: "청혼 (Propuesta)", detail: "Una canción que guarda en silencio lo que siento por ti." },
           { title: "My Girl", detail: "Cálida y cercana cada vez que te extraño." },
           { title: "Marzo en Mérida", detail: "Aire dulce, tu mano en la mía y sin distancia." }
+        ],
+        todos: [
+          { title: "El primer abrazo", detail: "Darnos un abrazo largo en cuanto nos veamos." },
+          { title: "Caminar por Mérida", detail: "Pasear juntos tomados de la mano." },
+          { title: "Fotos de verdad", detail: "Tomarnos muchas fotos juntos, ¡adiós capturas!" },
+          { title: "Comida y postres", detail: "Compartir sabores locales y algo dulce en Mérida." },
+          { title: "Plática nocturna", detail: "Hablar frente a frente bajo el cielo, sin pantalla." }
         ]
       }
     };
@@ -709,6 +839,9 @@
     let currentLang = "en";
     let currentPage = 0;
     const revealed = new Set(); // 시작 시 모두 닫힘
+    let checkedTodos = new Set(
+      JSON.parse(localStorage.getItem("danna_merida_todos") || "[]")
+    );
     let kissCount = Number(localStorage.getItem("danna_kiss_count") || "0");
 
     const $ = (id) => document.getElementById(id);
@@ -751,6 +884,37 @@
         });
         grid.appendChild(btn);
       });
+    }
+
+    function renderTodos() {
+      const t = COPY[currentLang];
+      const list = $("todoList");
+      list.innerHTML = "";
+      t.todos.forEach((item, idx) => {
+        const done = checkedTodos.has(idx);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `todo-item ${done ? "done" : ""}`;
+        btn.setAttribute("aria-pressed", String(done));
+        btn.innerHTML = `
+          <span class="todo-box">${done ? "✓" : ""}</span>
+          <span class="todo-copy">
+            <strong>${item.title}</strong>
+            <span>${item.detail}</span>
+          </span>
+        `;
+        btn.addEventListener("click", () => {
+          if (checkedTodos.has(idx)) {
+            checkedTodos.delete(idx);
+          } else {
+            checkedTodos.add(idx);
+          }
+          localStorage.setItem("danna_merida_todos", JSON.stringify(Array.from(checkedTodos)));
+          renderTodos();
+        });
+        list.appendChild(btn);
+      });
+      $("todoProgress").textContent = t.todoProgress(checkedTodos.size, t.todos.length);
     }
 
     function renderPages(scrollTop = false) {
@@ -803,8 +967,12 @@
       $("foldBtn").textContent = t.foldBtn;
       $("memoryMeta").textContent = t.memoryMeta;
       $("memoryTitle").textContent = t.memoryTitle;
+      $("todoMeta").textContent = t.todoMeta;
+      $("todoTitle").textContent = t.todoTitle;
+      $("resetTodoBtn").textContent = t.resetTodo;
       $("endingEyebrow").textContent = t.endingEyebrow;
       $("endingTitle").textContent = t.endingTitle;
+      $("endingRouteBadge").textContent = t.endingRouteBadge;
       $("sendKissBtn").textContent = t.sendKiss;
       $("kissCounterNote").textContent = t.kissCounter(kissCount);
       $("footerRoute").textContent = t.footerRoute;
@@ -812,6 +980,7 @@
       $("closeModalBtn").textContent = t.closeModal;
       $("musicBtn").textContent = audioState.playing ? t.musicOn : t.musicOff;
       renderMemories();
+      renderTodos();
       renderPages(false);
       updateCountdowns();
     }
@@ -861,7 +1030,7 @@
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify({
               from: "Danna",
-              message: `Danna sent you a Christmas kiss! (Total: ${kissCount})`,
+              message: `Danna sent you a Christmas kiss! (Total: ${kissCount}, To-Do checked: ${checkedTodos.size}/5)`,
               sentAt: new Date().toISOString()
             })
           });
@@ -955,6 +1124,11 @@
     $("openEnvelopeBtn").addEventListener("click", openLetter);
     $("openCta").addEventListener("click", openLetter);
     $("foldBtn").addEventListener("click", foldLetter);
+    $("resetTodoBtn").addEventListener("click", () => {
+      checkedTodos = new Set();
+      localStorage.removeItem("danna_merida_todos");
+      renderTodos();
+    });
     $("prevPageBtn").addEventListener("click", () => {
       if (currentPage > 0) {
         currentPage -= 1;
