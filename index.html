@@ -429,15 +429,15 @@
     }
 
     .letter-body p {
-      margin: 0 0 12px;
-      line-height: 1.65;
+      margin: 0 0 14px;
+      line-height: 1.68;
       font-size: 15px;
     }
 
     /* Boarding Pass Countdown */
     .boarding-ticket {
       position: relative;
-      margin: 14px 0;
+      margin: 16px 0;
       border-radius: 18px;
       background-color: #faf2e3;
       background-image: linear-gradient(165deg, #fffdf8 0%, #f5ead6 100%);
@@ -969,12 +969,7 @@
         <article class="card letter-body">
           <div class="card-meta" id="letterMeta">Navidad 2026 · Corea ✈ Mérida</div>
           <h2 id="letterGreeting">Querida Danna,</h2>
-          <p id="letterP1">
-            Aunque esta Navidad nos separen kilómetros entre Gwangju y Mérida, eres lo primero que pienso al despertar y lo más tranquilo de mi noche.
-          </p>
-          <p id="letterP2">
-            Cada nota de voz, cada risa y cada día de espera nos acercan al 20 de marzo de 2027, cuando por fin te abrace en persona.
-          </p>
+          <div id="letterBodyParagraphs"></div>
 
           <div class="boarding-ticket" aria-label="Boarding pass countdown">
             <div class="ticket-main">
@@ -1026,8 +1021,6 @@
               <div class="dplus-chip" id="dplusText">Juntos · D+...</div>
             </div>
           </div>
-
-          <p id="letterSign">Con todo mi cariño,<br /><strong>Kim Woo hyeon</strong></p>
 
           <div class="secondary-actions">
             <button class="ghost-btn" id="kissInlineBtn" type="button">💌 Toca para enviar un beso</button>
@@ -1113,15 +1106,50 @@
         backToMailbox: "← Back to mailbox",
         letterMeta: "Christmas 2026 · Korea ✈ Mérida",
         letterGreeting: "Dear Danna,",
-        letterP1: "Even though miles sit between Gwangju and Mérida this Christmas, you are the first thought in my morning and the calmest part of my night.",
-        letterP2: "Every voice note, every laugh, and every day we wait brings us closer to March 20, 2027—when I finally get to hold you in person.",
+        letterParagraphs: [
+          "Hey, love. How are you?",
+          "Last time, I wrote you a letter by hand. This time, I was wondering what special thing I could do for you, and then I had an idea: why not create a little website just for you, where I could bring my letter and all my feelings together? So this Christmas, I decided to share my heart with you this way!",
+          "It's already been more than 260 days since we became a couple, and we're getting closer and closer to our 300-day milestone. I've always known that time flies, but somehow, this year seems to have gone by even faster.",
+          "You know that saying? Happy moments pass in the blink of an eye, while boring and uneventful moments seem to last forever. Well, ever since I met you, my days have been flying by as if someone had pressed the accelerator on my life!",
+          "Well... I can't really complain about that, although the thought of getting older that much faster makes me a little sad. Hahaha. Still, it's okay. Even though we're miles apart, I always feel like your heart is right here beside me.",
+          "Love, you probably have no idea just how much I've changed since you came into my life.",
+          "Before you, my days were nothing more than the same routine repeating itself over and over. I had nothing particularly exciting to look forward to, no new dreams to chase. I had simply gotten used to living each day as it came.",
+          "But everything changed after I met you. At some point, I started looking forward to tomorrow. I found new goals in life, and the future I once only imagined vaguely became something I could truly dream about. And whenever I picture that future, you're always there with me.",
+          "The power of love really is amazing, isn't it? Ever since I fell in love with you, even on the saddest or most difficult days, knowing that I have someone so precious who gives me a reason to keep going brings me so much comfort. Just having you in my life makes me incredibly happy.",
+          "And sweetheart, I don't know how you see yourself, but there's one thing I really want you to know.",
+          "You are one of the warmest, most cheerful, and most captivating women in the world. And I want you to know that there's someone who smiles and finds strength every day because of the love and encouragement you give him.",
+          "I truly mean that! I remember having a particularly exhausting day at work once, but the moment I read your encouraging message, I couldn't help but smile. That one little message gave me so much strength. You give me far more encouragement and happiness than you probably realize.",
+          "Of course, looking back, our relationship hasn't always been smooth. There have been times when we've carefully shared our deepest feelings, and sometimes we've misunderstood each other. But every time, we've listened to one another, tried to understand each other, and worked through those difficulties together, one step at a time.",
+          "I really love that about us. It feels like we're doing more than simply exchanging 'I love you.' We're learning to understand each other more deeply and growing together.",
+          "That's why I want to keep walking in the same direction with you. We don't know exactly what lies ahead, but no matter what difficulties we encounter, I believe we can overcome them together, one step at a time.",
+          "Above all, I'm truly excited about the future we'll share.",
+          "And that future isn't far away anymore, is it? If you look below this letter, you'll see the countdown... Can you believe there are already fewer than 80 days left? It feels like just a few days ago, we still had more than 100!",
+          "<strong>March 20, 2027.</strong>",
+          "The day we finally meet for the very first time.",
+          "Even now, I find myself imagining that moment over and over again.",
+          "What will it be like when we finally stand face to face? Will we feel awkward? What should I say first? What if I'm so nervous that I freeze? What if I can't even get the words out properly?",
+          "I find myself thinking about all these little things so often!",
+          "Well, like you always tell me, I'm sure everything will feel natural after a little while! Hahaha. Although my English isn't the best, so there might be a few little glitches in our conversations! When that happens, just smile and help me out. I promise I'll remember what you teach me!",
+          "But no matter how many different ways I imagine our first meeting, I always come to the same conclusion.",
+          "<strong>We're going to be incredibly happy. Happier than words could ever describe.</strong>",
+          "I can't wait to finally see you in Mérida. I want to look into your eyes, tell you how much I love you, and wrap my arms around the girl I've been waiting so long to hold.",
+          "Even though we're spending this Christmas apart, we still have so many more Christmases waiting for us! Next time, I want to make up for all the moments we've missed and give you even more love than I could this year. And from then on, I want us to make even the most ordinary days special, not just Christmas.",
+          "It's gotten so late already. I'm going to visit you in my dreams now.",
+          "See you in my dreams in a little while, my love!",
+          "There's one last thing I really want to tell you.",
+          "I will always love and cherish you with all my heart. You are the love of my life and the most precious person in my entire world.",
+          "Even if I were given the chance to choose again a thousand times, I would choose you without hesitation. And even if I were given a thousand lifetimes, I would find my way back to you in every single one and tell you all over again how much I love you.",
+          "<strong>I hope this letter lets you feel, even just a little, how deeply I love you.</strong>",
+          "With all my heart, I love you.",
+          "<strong>With all my love,</strong>",
+          "<strong>Danna's boy,<br />Woo hyeon</strong>"
+        ],
         ticketClass: "FIRST LOVE",
         lblFlightDate: "DATE",
         lblFlightTime: "TIME",
         lblSeat: "SEAT",
         countdownCaption: "Counting down until we meet in Mérida 🇲🇽",
         lblDays: "DAYS", lblHours: "HOURS", lblMins: "MIN", lblSecs: "SEC",
-        letterSign: "With all my love,<br /><strong>Kim Woo hyeon</strong>",
         kissInline: "💌 Tap to send a kiss",
         foldBtn: "Fold Envelope",
         prevPage: "← Prev",
@@ -1171,15 +1199,50 @@
         backToMailbox: "← Volver al buzón",
         letterMeta: "Navidad 2026 · Corea ✈ Mérida",
         letterGreeting: "Querida Danna,",
-        letterP1: "Aunque esta Navidad nos separen kilómetros entre Gwangju y Mérida, eres lo primero que pienso al despertar y lo más tranquilo de mi noche.",
-        letterP2: "Cada nota de voz, cada risa y cada día de espera nos acercan al 20 de marzo de 2027, cuando por fin te abrace en persona.",
+        letterParagraphs: [
+          "Hola, mi amor. ¿Cómo estás?",
+          "La última vez te escribí una carta a mano. Esta vez me preguntaba qué detalle especial podía tener contigo, y entonces se me ocurrió una idea: ¿por qué no crear una pequeña página web solo para ti, donde pudiera reunir mi carta y todo lo que siento? ¡Así que esta Navidad decidí compartir mi corazón contigo de esta manera!",
+          "Ya llevamos más de 260 días juntos desde que comenzamos nuestra relación, y cada vez estamos más cerca de nuestro día 300. Siempre he sabido que el tiempo vuela, pero, de alguna manera, este año parece haber pasado aún más rápido.",
+          "¿Conoces ese dicho? Los momentos felices pasan en un abrir y cerrar de ojos, mientras que los momentos aburridos y sin nada especial parecen durar para siempre. Bueno, desde que te conocí, mis días pasan volando, como si alguien hubiera pisado el acelerador de mi vida.",
+          "Bueno... no puedo quejarme del todo, aunque pensar que voy a envejecer tan rápido me pone un poquito triste. Jajaja. Aun así, no importa. Aunque estemos a kilómetros de distancia, siempre siento que tu corazón está aquí, a mi lado.",
+          "Amor, probablemente no tienes idea de cuánto he cambiado desde que llegaste a mi vida.",
+          "Antes de ti, mis días no eran más que la misma rutina repitiéndose una y otra vez. No tenía nada especialmente emocionante que esperar ni nuevos sueños que perseguir. Simplemente me había acostumbrado a vivir cada día tal como llegaba.",
+          "Pero todo cambió después de conocerte. En algún momento, empecé a esperar con ilusión el día siguiente. Encontré nuevas metas en la vida, y ese futuro que antes solo imaginaba vagamente se convirtió en algo con lo que realmente podía soñar. Y cada vez que imagino ese futuro, tú siempre estás ahí, conmigo.",
+          "El poder del amor es realmente increíble, ¿no crees? Desde que me enamoré de ti, incluso en los días más tristes o difíciles, saber que tengo a alguien tan especial que me da una razón para seguir adelante me llena de tranquilidad. El simple hecho de tenerte en mi vida me hace increíblemente feliz.",
+          "Y cariño, no sé cómo te ves a ti misma, pero hay algo que de verdad quiero que sepas.",
+          "Eres una de las mujeres más cálidas, alegres y cautivadoras del mundo. Y quiero que sepas que hay alguien que sonríe y encuentra fuerzas cada día gracias al amor y al apoyo que le das.",
+          "¡Lo digo de todo corazón! Recuerdo que una vez tuve un día especialmente agotador en el trabajo, pero en cuanto leí tu mensaje de ánimo, no pude evitar sonreír. Ese pequeño mensaje me dio muchísimas fuerzas. Me das mucho más ánimo y felicidad de lo que probablemente imaginas.",
+          "Claro que, al mirar atrás, nuestra relación no siempre ha sido fácil. Ha habido momentos en los que hemos compartido con cuidado nuestros sentimientos más profundos y, a veces, también nos hemos malentendido. Pero cada vez nos hemos escuchado, hemos intentado comprendernos y hemos superado esas dificultades juntos, paso a paso.",
+          "Me encanta eso de nosotros. Siento que hacemos mucho más que simplemente decirnos 'te amo'. Estamos aprendiendo a comprendernos cada vez mejor y a crecer juntos.",
+          "Por eso quiero seguir avanzando contigo, de la mano. No sabemos exactamente qué nos espera, pero, sin importar las dificultades que encontremos, creo que podremos superarlas juntos, paso a paso.",
+          "Sobre todo, me emociona muchísimo el futuro que construiremos juntos.",
+          "Y ese futuro ya no está tan lejos, ¿verdad? Si miras debajo de esta carta, verás la cuenta regresiva... ¿Puedes creer que ya faltan menos de 80 días? ¡Parece que fue apenas ayer cuando todavía faltaban más de 100!",
+          "<strong>20 de marzo de 2027.</strong>",
+          "El día en que por fin nos conoceremos en persona por primera vez.",
+          "Incluso ahora, no puedo evitar imaginar ese momento una y otra vez.",
+          "¿Cómo será cuando por fin estemos frente a frente? ¿Nos sentiremos un poco incómodos al principio? ¿Qué debería decir primero? ¿Y si me pongo tan nervioso que me quedo paralizado? ¿Y si ni siquiera puedo expresar bien lo que quiero decir?",
+          "¡Pienso en todas esas pequeñas cosas muy seguido!",
+          "Bueno, como siempre me dices, ¡estoy seguro de que todo se sentirá natural después de un ratito! Jajaja. Aunque mi inglés no es el mejor, así que quizá tengamos algunos pequeños tropiezos al conversar. Cuando eso pase, solo sonríe y échame una manita. ¡Te prometo que recordaré todo lo que me enseñes!",
+          "Pero, sin importar de cuántas maneras imagine nuestro primer encuentro, siempre llego a la misma conclusión.",
+          "<strong>Vamos a ser increíblemente felices. Más felices de lo que las palabras podrían expresar.</strong>",
+          "No puedo esperar para verte por fin en Mérida. Quiero mirarte a los ojos, decirte cuánto te amo y abrazar a esa chica que llevo tanto tiempo esperando tener entre mis brazos.",
+          "Aunque pasemos esta Navidad separados, ¡todavía nos esperan muchísimas Navidades juntos! La próxima vez quiero compensar todos esos momentos que nos hemos perdido y darte aún más amor del que he podido darte este año. Y de ahí en adelante, quiero que hagamos especiales incluso los días más cotidianos, no solo la Navidad.",
+          "Ya se hizo muy tarde. Ahora voy a visitarte en mis sueños.",
+          "¡Nos vemos dentro de un ratito en mis sueños, mi amor!",
+          "Hay una última cosa que de verdad quiero decirte.",
+          "Siempre te amaré y te apreciaré con todo mi corazón. Eres el amor de mi vida y la persona más valiosa de todo mi mundo.",
+          "Aunque me dieran la oportunidad de elegir de nuevo mil veces, te elegiría sin dudarlo. Y aunque me dieran mil vidas, encontraría el camino de regreso a ti en cada una de ellas y volvería a decirte una y otra vez cuánto te amo.",
+          "<strong>Espero que esta carta te permita sentir, aunque sea un poquito, lo profundamente que te amo.</strong>",
+          "Te amo con todo mi corazón.",
+          "<strong>Con todo mi amor,</strong>",
+          "<strong>El chico de Danna,<br />Woo hyeon</strong>"
+        ],
         ticketClass: "CONTIGO",
         lblFlightDate: "FECHA",
         lblFlightTime: "HORA",
         lblSeat: "ASIENTO",
         countdownCaption: "Cuenta regresiva para vernos en Mérida 🇲🇽",
         lblDays: "DÍAS", lblHours: "HORAS", lblMins: "MIN", lblSecs: "SEG",
-        letterSign: "Con todo mi cariño,<br /><strong>Kim Woo hyeon</strong>",
         kissInline: "💌 Toca para enviar un beso",
         foldBtn: "Cerrar sobre",
         prevPage: "← Ant.",
@@ -1250,6 +1313,13 @@
         document.body.appendChild(h);
         setTimeout(() => h.remove(), 1200);
       }
+    }
+
+    function renderLetterBody() {
+      const wrap = $("letterBodyParagraphs");
+      if (!wrap) return;
+      const paragraphs = COPY[currentLang].letterParagraphs || [];
+      wrap.innerHTML = paragraphs.map((text) => `<p>${text}</p>`).join("");
     }
 
     function renderMemories() {
@@ -1346,8 +1416,7 @@
       $("backToMailboxBtn").textContent = t.backToMailbox;
       $("letterMeta").textContent = t.letterMeta;
       $("letterGreeting").textContent = t.letterGreeting;
-      $("letterP1").textContent = t.letterP1;
-      $("letterP2").textContent = t.letterP2;
+      renderLetterBody();
       $("ticketClass").textContent = t.ticketClass;
       $("lblFlightDate").textContent = t.lblFlightDate;
       $("lblFlightTime").textContent = t.lblFlightTime;
@@ -1357,7 +1426,6 @@
       $("lblHours").textContent = t.lblHours;
       $("lblMins").textContent = t.lblMins;
       $("lblSecs").textContent = t.lblSecs;
-      $("letterSign").innerHTML = t.letterSign;
       $("kissInlineBtn").textContent = t.kissInline;
       $("foldBtn").textContent = t.foldBtn;
       $("memoryMeta").textContent = t.memoryMeta;
