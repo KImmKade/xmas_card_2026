@@ -1043,7 +1043,7 @@
         <section class="card">
           <div class="card-meta" id="todoMeta">Página 3 · Lista</div>
           <h2 id="todoTitle">Cosas por hacer en Mérida</h2>
-          <div class="todo-progress" id="todoProgress">Marcadas: 0 / 5</div>
+          <div class="todo-progress" id="todoProgress">Marcadas: 0 / 10</div>
           <div class="todo-list" id="todoList"></div>
           <div class="secondary-actions">
             <button class="ghost-btn" id="resetTodoBtn" type="button">Reiniciar marcas</button>
@@ -1184,11 +1184,16 @@
           { title: "Simply You", detail: "I wouldn't change a thing. The person you are is already my favorite." }
         ],
         todos: [
-          { title: "The First Hug", detail: "Hold each other for a long moment the second we meet." },
+          { title: "The First Hug", detail: "Hold each other close for a long moment the moment we meet." },
           { title: "Walk Through Mérida", detail: "Walk side by side with our hands locked." },
-          { title: "Real Photos Together", detail: "Take lots of pictures together—no more screenshots." },
+          { title: "Real Photos Together", detail: "Take lots of pictures together—no more selfies." },
           { title: "Local Food & Sweets", detail: "Share warm meals and sweet treats in Mérida." },
-          { title: "Late Night Talk", detail: "Talk face-to-face under the night sky without a screen." }
+          { title: "Late Night Talk", detail: "Talk face-to-face under the night sky without a screen." },
+          { title: "Plaza Grande & Paseo de Montejo", detail: "Stroll slowly under the warm Mérida sunshine together." },
+          { title: "Pick a Matching Souvenir", detail: "Choose a small keepsake or bracelet just for the two of us." },
+          { title: "Share a Marquesita", detail: "Share a delicious marquesita and enjoy a little taste of Mérida together." },
+          { title: "Greet Your Family", detail: "Meet your family, share warm greetings, and get to know each other better." },
+          { title: "Everything You Want to Do", detail: "Make time for every little thing you've been wanting to do together." }
         ]
       },
       es: {
@@ -1278,11 +1283,16 @@
           { title: "Simplemente Tú", detail: "No cambiaría nada de ti. La persona que eres ya es mi favorita." }
         ],
         todos: [
-          { title: "El primer abrazo", detail: "Darnos un abrazo largo en cuanto nos veamos." },
-          { title: "Caminar por Mérida", detail: "Pasear juntos tomados de la mano." },
-          { title: "Fotos de verdad", detail: "Tomarnos muchas fotos juntos, ¡adiós capturas!" },
-          { title: "Comida y postres", detail: "Compartir sabores locales y algo dulce en Mérida." },
-          { title: "Plática nocturna", detail: "Hablar frente a frente bajo el cielo, sin pantalla." }
+          { title: "Nuestro Primer Abrazo", detail: "Abrazarnos fuerte y quedarnos así un buen rato cuando por fin nos encontremos." },
+          { title: "Pasear por Mérida", detail: "Caminar juntos, uno al lado del otro, tomados de la mano." },
+          { title: "Fotos Juntos de Verdad", detail: "Tomarnos muchas fotos juntos, ¡nada más de selfies por separado!" },
+          { title: "Comida Local y Postres", detail: "Disfrutar juntos de comida deliciosa y postres típicos de Mérida." },
+          { title: "Pláticas Hasta Tarde", detail: "Platicar cara a cara bajo el cielo nocturno, sin ninguna pantalla de por medio." },
+          { title: "Plaza Grande y Paseo de Montejo", detail: "Pasear tranquilamente juntos bajo el cálido sol de Mérida." },
+          { title: "Elegir un Recuerdo a Juego", detail: "Elegir un pequeño recuerdo o unas pulseras a juego, algo especial solo para nosotros dos." },
+          { title: "Compartir una Marquesita", detail: "Compartir una deliciosa marquesita y disfrutar juntos de un antojito típico de Mérida." },
+          { title: "Conocer a Tu Familia", detail: "Conocer a tu familia, saludarnos con cariño y tener la oportunidad de conocernos mejor." },
+          { title: "Todo lo que Quieras Hacer", detail: "Dedicar tiempo a cada cosita que hayas querido hacer conmigo mientras estemos juntos." }
         ]
       }
     };
@@ -1497,7 +1507,7 @@
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify({
               from: "Danna",
-              message: `Danna sent you a Christmas kiss! (Total: ${kissCount}, To-Do checked: ${checkedTodos.size}/5)`,
+              message: `Danna sent you a Christmas kiss! (Total: ${kissCount}, To-Do checked: ${checkedTodos.size}/10)`,
               sentAt: new Date().toISOString()
             })
           });
